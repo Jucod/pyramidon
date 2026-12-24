@@ -169,3 +169,8 @@ Packages/packages-lock.json linguist-generated
 
 # Exceptions for .asset files such as lightning pre-baking
 LightingData.asset     binary
+
+# Application Android : fabriquée sur GitHub, sans LFS
+/Android/res/**/*.png  !filter !diff !merge -text
+*.sh                   text eol=lf
+*.yml                  text eol=lf

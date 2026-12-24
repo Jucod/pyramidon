@@ -1,0 +1,76 @@
+# Fabrique Pyramidon.apk à partir de la version téléphone déposée dans la publication « jeu-web »,
+# l'essaie sur un téléphone virtuel, puis le publie.
+name: APK Android
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["Android/**", ".github/workflows/apk.yml"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: apk
+  cancel-in-progress: true
+
+jobs:
+  fabriquer:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: Android
+      - name: Prendre la version téléphone
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download jeu-web --repo "$GITHUB_REPOSITORY" --pattern JeuWeb.zip
+          unzip -q JeuWeb.zip -d jeu
+      - name: Fabriquer l'APK
+        run: bash Android/fabriquer.sh jeu Pyramidon.apk "$GITHUB_RUN_NUMBER"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: apk
+          path: Pyramidon.apk
+          retention-days: 7
+
+  essayer:
+    needs: fabriquer
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: Android
+      - uses: actions/download-artifact@v8
+        with:
+          name: apk
+      - name: Jouer sur un téléphone virtuel
+        run: bash Android/essayer.sh Pyramidon.apk photos
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: photos
+          path: photos
+          retention-days: 7
+
+  publier:
+    needs: essayer
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: apk
+      - name: Publier l'APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "apk-$GITHUB_RUN_NUMBER" Pyramidon.apk --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest \
+            --title "Pyramidon pour Android, version $GITHUB_RUN_NUMBER" \
+            --notes "Ouvre cette page sur le téléphone, touche **Pyramidon.apk**, puis accepte l'installation. Android 8 ou plus récent."

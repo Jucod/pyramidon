@@ -37,6 +37,20 @@ La manette apparaît sous le pouce gauche. À droite : vert pour sauter et parle
 Sur iPhone, « Sur l'écran d'accueil » dans le menu de partage donne le plein écran.
 La partie du téléphone et celle de l'ordinateur sont séparées.
 
+### L'application Android
+
+Sur le téléphone, ouvrir <https://github.com/Jucod/pyramidon/releases/latest>, toucher `Pyramidon.apk` et accepter l'installation.
+L'application marche sans ordinateur et sans Internet. Elle ne demande aucune autorisation.
+
+C'est la version téléphone rangée dans une petite application (dossier `Android`), fabriquée par GitHub Actions :
+la recette est dans `.github/workflows/apk.yml`. Elle prend le jeu dans la publication `jeu-web`. Pour mettre l'application à jour :
+
+1. dans Unity, menu « Pyramidon / 5. Fabriquer la version téléphone » ;
+2. mettre le contenu de `JeuWeb` dans `JeuWeb.zip`, puis `gh release upload jeu-web JeuWeb.zip --clobber` ;
+3. `gh workflow run apk.yml`.
+
+La signature change à chaque fabrication : il faut désinstaller l'ancienne application avant la nouvelle, ce qui efface sa partie.
+
 ## Le village
 
 - **Arthur** donne l'épée, puis propose des exercices de toutes sortes.

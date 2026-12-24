@@ -35,6 +35,11 @@
 <script>
   const $ = id => document.getElementById(id);
   const canvas = $("unity-canvas"), phone = matchMedia("(pointer: coarse)").matches;
+  const appli = navigator.userAgent.includes("PyramidonApp");   // la même page sert dans l'application Android
+  // quand on quitte le jeu ou qu'on éteint l'écran, la musique s'arrête ; elle reprend au retour
+  const sons = [], Son = window.AudioContext;
+  if (Son) window.AudioContext = class extends Son { constructor(...a) { super(...a); sons.push(this); } };
+  document.addEventListener("visibilitychange", () => sons.forEach(s => (document.hidden ? s.suspend() : s.resume()).catch(() => {})));
   const config = {
     dataUrl: "Build/{{{ DATA_FILENAME }}}",
     frameworkUrl: "Build/{{{ FRAMEWORK_FILENAME }}}",
@@ -47,6 +52,7 @@
     devicePixelRatio: Math.min(devicePixelRatio || 1, phone ? 1.5 : 1.25),
     showBanner: (msg, type) => { console[type === "error" ? "error" : "warn"](msg); if (type === "error") $("mot").textContent = "Oups, le jeu n'a pas pu démarrer."; }
   };
+  if (appli) config.cacheControl = () => "no-store";            // les fichiers sont déjà dans le téléphone
   const script = document.createElement("script");
   script.src = "Build/{{{ LOADER_FILENAME }}}";
   script.onerror = () => $("mot").textContent = "Oups, il manque un fichier du jeu.";
@@ -57,12 +63,13 @@
     // un vrai appui est nécessaire pour avoir le son et le plein écran
     $("jouer").onclick = () => {
       // le plein écran se demande à part : certains téléphones ne répondent jamais, et le jeu doit démarrer quand même
-      if (phone && document.documentElement.requestFullscreen)
+      if (phone && !appli && document.documentElement.requestFullscreen)
         document.documentElement.requestFullscreen({ navigationUI: "hide" }).then(() => screen.orientation.lock("landscape")).catch(() => {});
       $("accueil").style.opacity = 0;
       setTimeout(() => $("accueil").remove(), 500);
       canvas.focus();
     };
+    if (appli) { console.log("Pyramidon est pret"); $("jouer").click(); }
   }).catch(e => { console.error(e); $("mot").textContent = "Oups, le jeu n'a pas pu démarrer."; });
   document.body.appendChild(script);
   document.addEventListener("contextmenu", e => e.preventDefault());
