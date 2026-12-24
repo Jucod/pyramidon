@@ -1,0 +1,2365 @@
+{
+ "exercices": [
+  {
+   "id": "s1_01",
+   "salle": 1,
+   "genre": "maths",
+   "consigne": "Combien de scarabées ?",
+   "voix": "q_s1_01",
+   "visuel": "objets",
+   "objets": [
+    "scarabee"
+   ],
+   "texte": "",
+   "nombre": 4,
+   "nombre2": 0,
+   "choix": [
+    "5",
+    "4",
+    "3"
+   ],
+   "bonne": 1,
+   "indice": "Compte avec ton doigt."
+  },
+  {
+   "id": "s1_02",
+   "salle": 1,
+   "genre": "maths",
+   "consigne": "Combien de étoiles ?",
+   "voix": "q_s1_02",
+   "visuel": "objets",
+   "objets": [
+    "etoile"
+   ],
+   "texte": "",
+   "nombre": 6,
+   "nombre2": 0,
+   "choix": [
+    "6",
+    "5",
+    "7"
+   ],
+   "bonne": 0,
+   "indice": "Compte avec ton doigt."
+  },
+  {
+   "id": "s1_03",
+   "salle": 1,
+   "genre": "maths",
+   "consigne": "Combien de clés ?",
+   "voix": "q_s1_03",
+   "visuel": "objets",
+   "objets": [
+    "cle"
+   ],
+   "texte": "",
+   "nombre": 5,
+   "nombre2": 0,
+   "choix": [
+    "6",
+    "5",
+    "4"
+   ],
+   "bonne": 1,
+   "indice": "Compte avec ton doigt."
+  },
+  {
+   "id": "s1_04",
+   "salle": 1,
+   "genre": "maths",
+   "consigne": "Combien de diamants ?",
+   "voix": "q_s1_04",
+   "visuel": "objets",
+   "objets": [
+    "diamant"
+   ],
+   "texte": "",
+   "nombre": 8,
+   "nombre2": 0,
+   "choix": [
+    "7",
+    "8",
+    "9"
+   ],
+   "bonne": 1,
+   "indice": "Compte avec ton doigt."
+  },
+  {
+   "id": "s1_05",
+   "salle": 1,
+   "genre": "maths",
+   "consigne": "Combien en tout ?",
+   "voix": "q_s1_05",
+   "visuel": "addition",
+   "objets": [
+    "scarabee"
+   ],
+   "texte": "2 + 1 = ?",
+   "nombre": 2,
+   "nombre2": 1,
+   "choix": [
+    "2",
+    "3",
+    "4"
+   ],
+   "bonne": 1,
+   "indice": "Compte tout."
+  },
+  {
+   "id": "s1_06",
+   "salle": 1,
+   "genre": "maths",
+   "consigne": "Combien en tout ?",
+   "voix": "q_s1_06",
+   "visuel": "addition",
+   "objets": [
+    "pomme"
+   ],
+   "texte": "3 + 2 = ?",
+   "nombre": 3,
+   "nombre2": 2,
+   "choix": [
+    "5",
+    "6",
+    "4"
+   ],
+   "bonne": 0,
+   "indice": "Compte tout."
+  },
+  {
+   "id": "s1_07",
+   "salle": 1,
+   "genre": "maths",
+   "consigne": "Combien en tout ?",
+   "voix": "q_s1_07",
+   "visuel": "addition",
+   "objets": [
+    "etoile"
+   ],
+   "texte": "4 + 2 = ?",
+   "nombre": 4,
+   "nombre2": 2,
+   "choix": [
+    "6",
+    "5",
+    "7"
+   ],
+   "bonne": 0,
+   "indice": "Compte tout."
+  },
+  {
+   "id": "s1_08",
+   "salle": 1,
+   "genre": "logique",
+   "consigne": "Que vient après ?",
+   "voix": "q_s1_08",
+   "visuel": "suite",
+   "objets": [
+    "img:soleil",
+    "img:lune",
+    "img:soleil",
+    "img:lune",
+    "img:soleil",
+    "?"
+   ],
+   "texte": "",
+   "nombre": 0,
+   "nombre2": 0,
+   "choix": [
+    "img:lune",
+    "img:soleil"
+   ],
+   "bonne": 0,
+   "indice": "Dis les dessins à voix haute."
+  },
+  {
+   "id": "s1_09",
+   "salle": 1,
+   "genre": "logique",
+   "consigne": "Que vient après ?",
+   "voix": "q_s1_09",
+   "visuel": "suite",
+   "objets": [
+    "img:chat",
+    "img:chat",
+    "img:souris",
+    "img:chat",
+    "img:chat",
+    "?"
+   ],
+   "texte": "",
+   "nombre": 0,
+   "nombre2": 0,
+   "choix": [
+    "img:chat",
+    "img:souris"
+   ],
+   "bonne": 1,
+   "indice": "Dis les dessins à voix haute."
+  },
+  {
+   "id": "s1_10",
+   "salle": 1,
+   "genre": "logique",
+   "consigne": "Quel nombre manque ?",
+   "voix": "q_s1_10",
+   "visuel": "suite",
+   "objets": [
+    "1",
+    "2",
+    "3",
+    "?",
+    "5"
+   ],
+   "texte": "",
+   "nombre": 0,
+   "nombre2": 0,
+   "choix": [
+    "2",
+    "6",
+    "4"
+   ],
+   "bonne": 2,
+   "indice": "Compte : un, deux, trois..."
+  },
+  {
+   "id": "s1_11",
+   "salle": 1,
+   "genre": "lecture",
+   "consigne": "Le mot est effacé !",
+   "voix": "q_s1_11",
+   "visuel": "mot",
+   "objets": [
+    "moto"
+   ],
+   "texte": "m_to",
+   "nombre": 0,
+   "nombre2": 0,
+   "choix": [
+    "i",
+    "a",
+    "o"
+   ],
+   "bonne": 2,
+   "indice": "Dis le mot tout doucement."
+  },
+  {
+   "id": "s1_12",
+   "salle": 1,
+   "genre": "lecture",
+   "consigne": "Le mot est effacé !",
+   "voix": "q_s1_12",
+   "visuel": "mot",
+   "objets": [
+    "robe"
+   ],
+   "texte": "r_be",
+   "nombre": 0,
+   "nombre2": 0,
+   "choix": [
+    "o",
+    "u",
+    "i"
+   ],
+   "bonne": 0,
+   "indice": "Dis le mot tout doucement."
+  },
+  {
+   "id": "s1_13",
+   "salle": 1,
+   "genre": "lecture",
+   "consigne": "Le mot est effacé !",
+   "voix": "q_s1_13",
+   "visuel": "mot",
+   "objets": [
+    "velo"
+   ],
+   "texte": "vé_o",
+   "nombre": 0,
+   "nombre2": 0,
+   "choix": [
+    "m",
+    "r",
+    "l"
+   ],
+   "bonne": 2,
+   "indice": "Dis le mot tout doucement."
+  },
+  {
+   "id": "s1_14",
+   "salle": 1,
+   "genre": "lecture",
+   "consigne": "Quel est le début du mot ?",
+   "voix": "q_s1_14",
+   "visuel": "image",
+   "objets": [
+    "lapin"
+   ],
+   "texte": "",
+   "nombre": 0,
+   "nombre2": 0,
+   "choix": [
+    "la",
+    "ra",
+    "ma"
+   ],
+   "bonne": 0,
+   "indice": "Dis le mot et tape dans tes mains."
+  },
+  {
+   "id": "s1_15",
+   "salle": 1,
+   "genre": "lecture",
+   "consigne": "Quel est le début du mot ?",
+   "voix": "q_s1_15",
+   "visuel": "image",
+   "objets": [
+    "robot"
+   ],
+   "texte": "",
+   "nombre": 0,
+   "nombre2": 0,
+   "choix": [
+    "ro",
+    "mo",
+    "lo"
+   ],
+   "bonne": 0,
+   "indice": "Dis le mot et tape dans tes mains."
+  },
+  {
+   "id": "s1_16",
+   "salle": 1,
+   "genre": "lecture",
+   "consigne": "Quel est le début du mot ?",
+   "voix": "q_s1_16",
+   "visuel": "image",
+   "objets": [
+    "vase"
+   ],
+   "texte": "",
+   "nombre": 0,
+   "nombre2": 0,
+   "choix": [
+    "sa",
+    "va",
+    "la"
+   ],
+   "bonne": 1,
+   "indice": "Dis le mot et tape dans tes mains."
+  },
+  {
+   "id": "s1_17",
+   "salle": 1,
+   "genre": "lecture",
+   "consigne": "Lis et touche l'image.",
+   "voix": "q_s1_17",
+   "visuel": "texte",
+   "objets": [],
+   "texte": "lune",
+   "nombre": 0,
+   "nombre2": 0,
+   "choix": [
+    "img:lune",
+    "img:robot",
+    "img:moto"
+   ],
+   "bonne": 0,
+   "indice": "Lis le début du mot."
+  },
+  {
+   "id": "s1_18",
+   "salle": 1,
+   "genre": "lecture",
+   "consigne": "Lis et touche l'image.",
+   "voix": "q_s1_18",
+   "visuel": "texte",
+   "objets": [],
+   "texte": "vélo",
+   "nombre": 0,
+   "nombre2": 0,
+   "choix": [
+    "img:lune",
+    "img:robe",
+    "img:velo"
+   ],
+   "bonne": 2,
+   "indice": "Lis le début du mot."
+  },
+  {
+   "id": "s2_01",
+   "salle": 2,
+   "genre": "maths",
+   "consigne": "Pour faire 10, il manque...",
+   "voix": "q_s2_01",
+   "visuel": "complement",
+   "objets": [
+    "scarabee"
+   ],
+   "texte": "7 + ? = 10",
+   "nombre": 7,
+   "nombre2": 10,
+   "choix": [
+    "2",
+    "4",
+    "3"
+   ],
+   "bonne": 2,
+   "indice": "Compte les cases vides."
+  },
+  {
+   "id": "s2_02",
+   "salle": 2,
+   "genre": "maths",
+   "consigne": "Pour faire 10, il manque...",
+   "voix": "q_s2_02",
+   "visuel": "complement",
+   "objets": [
+    "scarabee"
+   ],
+   "texte": "6 + ? = 10",
+   "nombre": 6,
+   "nombre2": 10,
+   "choix": [
+    "5",
+    "4",
+    "3"
+   ],
+   "bonne": 1,
+   "indice": "Compte les cases vides."
+  },
+  {
+   "id": "s2_03",
+   "salle": 2,
+   "genre": "maths",
+   "consigne": "Pour faire 10, il manque...",
+   "voix": "q_s2_03",
+   "visuel": "complement",
+   "objets": [
+    "scarabee"
+   ],
+   "texte": "8 + ? = 10",
+   "nombre": 8,
+   "nombre2": 10,
+   "choix": [
+    "3",
+    "2",
+    "1"
+   ],
+   "bonne": 1,
+   "indice": "Compte les cases vides."
+  },
+  {
+   "id": "s2_04",
+   "salle": 2,
+   "genre": "maths",
+   "consigne": "Pour faire 10, il manque...",
+   "voix": "q_s2_04",
+   "visuel": "complement",
+   "objets": [
+    "scarabee"
+   ],
+   "texte": "5 + ? = 10",
+   "nombre": 5,
+   "nombre2": 10,
+   "choix": [
+    "4",
+    "6",
+    "5"
+   ],
+   "bonne": 2,
+   "indice": "Compte les cases vides."
+  },
+  {
+   "id": "s2_05",
+   "salle": 2,
+   "genre": "maths",
+   "consigne": "Calcule.",
+   "voix": "q_s2_05",
+   "visuel": "operation",
+   "objets": [],
+   "texte": "5 + 3 = ?",
+   "nombre": 5,
+   "nombre2": 3,
+   "choix": [
+    "9",
+    "7",
+    "8"
+   ],
+   "bonne": 2,
+   "indice": "Pars de 5 et avance de 3."
+  },
+  {
+   "id": "s2_06",
+   "salle": 2,
+   "genre": "maths",
+   "consigne": "Calcule.",
+   "voix": "q_s2_06",
+   "visuel": "operation",
+   "objets": [],
+   "texte": "6 + 4 = ?",
+   "nombre": 6,
+   "nombre2": 4,
+   "choix": [
+    "9",
+    "11",
+    "10"
+   ],
+   "bonne": 2,
+   "indice": "Pars de 6 et avance de 4."
+  },
+  {
+   "id": "s2_07",
+   "salle": 2,
+   "genre": "maths",
+   "consigne": "Calcule.",
+   "voix": "q_s2_07",
+   "visuel": "operation",
+   "objets": [],
+   "texte": "10 + 3 = ?",
+   "nombre": 10,
+   "nombre2": 3,
+   "choix": [
+    "14",
+    "13",
+    "12"
+   ],
+   "bonne": 1,
+   "indice": "Pars de 10 et avance de 3."
+  },
+  {
+   "id": "s2_08",
+   "salle": 2,
+   "genre": "maths",
+   "consigne": "Calcule.",
+   "voix": "q_s2_08",
+   "visuel": "operation",
+   "objets": [],
+   "texte": "6 - 1 = ?",
+   "nombre": 6,
+   "nombre2": 1,
+   "choix": [
+    "4",
+    "5",
+    "7"
+   ],
+   "bonne": 1,
+   "indice": "Pars de 6 et recule de 1."
+  },
+  {
+   "id": "s2_09",
+   "salle": 2,
+   "genre": "maths",
+   "consigne": "Quel est ce nombre ?",
+   "voix": "q_s2_09",
+   "visuel": "dizaines",
+   "objets": [],
+   "texte": "",
+   "nombre": 1,
+   "nombre2": 4,
+   "choix": [
+    "4",
+    "41",
+    "14"
+   ],
+   "bonne": 2,
+   "indice": "Une barre, c'est 10."
+  },
+  {
+   "id": "s2_10",
+   "salle": 2,
+   "genre": "maths",
+   "consigne": "Quel est ce nombre ?",
+   "voix": "q_s2_10",
+   "visuel": "dizaines",
+   "objets": [],
+   "texte": "",
+   "nombre": 1,
+   "nombre2": 7,
+   "choix": [
+    "17",
+    "71",
+    "16"
+   ],
+   "bonne": 0,
+   "indice": "Une barre, c'est 10."
+  },
+  {
+   "id": "s2_11",
+   "salle": 2,
+   "genre": "logique",
+   "consigne": "Quel nombre manque ?",
+   "voix": "q_s2_11",
+   "visuel": "suite",
+   "objets": [
+    "10",
+    "11",
+    "12",
+    "?",
+    "14"
+   ],
+   "texte": "",
+   "nombre": 0,
+   "nombre2": 0,
+   "choix": [
+    "15",
+    "13",
+    "11"
+   ],
+   "bonne": 1,
+   "indice": "Compte après douze."
+  },
+  {
+   "id": "s2_12",
+   "salle": 2,
+   "genre": "logique",
+   "consigne": "Quel nombre manque ?",
+   "voix": "q_s2_12",
+   "visuel": "suite",
+   "objets": [
+    "2",
+    "4",
+    "6",
+    "?"
+   ],
+   "texte": "",
+   "nombre": 0,
+   "nombre2": 0,
+   "choix": [
+    "8",
+    "7",
+    "9"
+   ],
+   "bonne": 0,
+   "indice": "On avance de 2."
+  },
+  {
+   "id": "s2_13",
+   "salle": 2,
+   "genre": "logique",
+   "consigne": "Que vient après ?",
+   "voix": "q_s2_13",
+   "visuel": "suite",
+   "objets": [
+    "img:soleil",
+    "img:lune",
+    "img:etoile",
+    "img:soleil",
+    "img:lune",
+    "?"
+   ],
+   "texte": "",
+   "nombre": 0,
+   "nombre2": 0,
+   "choix": [
+    "img:lune",
+    "img:etoile",
+    "img:soleil"
+   ],
+   "bonne": 1,
+   "indice": "Dis les dessins à voix haute."
+  },
+  {
+   "id": "s2_14",
+   "salle": 2,
+   "genre": "logique",
+   "consigne": "Que vient après ?",
+   "voix": "q_s2_14",
+   "visuel": "suite",
+   "objets": [
+    "img:scarabee",
+    "img:serpent",
+    "img:serpent",
+    "img:scarabee",
+    "img:serpent",
+    "img:serpent",
+    "?"
+   ],
+   "texte": "",
+   "nombre": 0,
+   "nombre2": 0,
+   "choix": [
+    "img:serpent",
+    "img:scarabee",
+    "img:chat"
+   ],
+   "bonne": 1,
+   "indice": "Dis les dessins à voix haute."
+  },
+  {
+   "id": "s2_15",
+   "salle": 2,
+   "genre": "lecture",
+   "consigne": "Le mot est effacé !",
+   "voix": "q_s2_15",
+   "visuel": "mot",
+   "objets": [
+    "tomate"
+   ],
+   "texte": "to_te",
+   "nombre": 0,
+   "nombre2": 0,
+   "choix": [
+    "ma",
+    "ra",
+    "pa"
+   ],
+   "bonne": 0,
+   "indice": "Dis le mot tout doucement."
+  },
+  {
+   "id": "s2_16",
+   "salle": 2,
+   "genre": "lecture",
+   "consigne": "Le mot est effacé !",
+   "voix": "q_s2_16",
+   "visuel": "mot",
+   "objets": [
+    "banane"
+   ],
+   "texte": "ba_ne",
+   "nombre": 0,
+   "nombre2": 0,
+   "choix": [
+    "ta",
+    "na",
+    "la"
+   ],
+   "bonne": 1,
+   "indice": "Dis le mot tout doucement."
+  },
+  {
+   "id": "s2_17",
+   "salle": 2,
+   "genre": "lecture",
+   "consigne": "Le mot est effacé !",
+   "voix": "q_s2_17",
+   "visuel": "mot",
+   "objets": [
+    "tortue"
+   ],
+   "texte": "tor_e",
+   "nombre": 0,
+   "nombre2": 0,
+   "choix": [
+    "ti",
+    "tu",
+    "ta"
+   ],
+   "bonne": 1,
+   "indice": "Dis le mot tout doucement."
+  },
+  {
+   "id": "s2_18",
+   "salle": 2,
+   "genre": "lecture",
+   "consigne": "Lis et touche l'image.",
+   "voix": "q_s2_18",
+   "visuel": "texte",
+   "objets": [],
+   "texte": "tulipe",
+   "nombre": 0,
+   "nombre2": 0,
+   "choix": [
+    "img:tortue",
+    "img:tomate",
+    "img:tulipe"
+   ],
+   "bonne": 2,
+   "indice": "Lis le début du mot."
+  },
+  {
+   "id": "s2_19",
+   "salle": 2,
+   "genre": "lecture",
+   "consigne": "Lis et touche l'image.",
+   "voix": "q_s2_19",
+   "visuel": "texte",
+   "objets": [],
+   "texte": "canard",
+   "nombre": 0,
+   "nombre2": 0,
+   "choix": [
+    "img:canard",
+    "img:cadeau",
+    "img:tomate"
+   ],
+   "bonne": 0,
+   "indice": "Lis le début du mot."
+  },
+  {
+   "id": "s2_20",
+   "salle": 2,
+   "genre": "lecture",
+   "consigne": "Quel est le début du mot ?",
+   "voix": "q_s2_20",
+   "visuel": "image",
+   "objets": [
+    "papillon"
+   ],
+   "texte": "",
+   "nombre": 0,
+   "nombre2": 0,
+   "choix": [
+    "pa",
+    "ba",
+    "ta"
+   ],
+   "bonne": 0,
+   "indice": "Dis le mot et tape dans tes mains."
+  },
+  {
+   "id": "s3_01",
+   "salle": 3,
+   "genre": "maths",
+   "consigne": "Quel est ce nombre ?",
+   "voix": "q_s3_01",
+   "visuel": "dizaines",
+   "objets": [],
+   "texte": "",
+   "nombre": 2,
+   "nombre2": 3,
+   "choix": [
+    "23",
+    "32",
+    "13"
+   ],
+   "bonne": 0,
+   "indice": "Une barre, c'est 10."
+  },
+  {
+   "id": "s3_02",
+   "salle": 3,
+   "genre": "maths",
+   "consigne": "Quel est ce nombre ?",
+   "voix": "q_s3_02",
+   "visuel": "dizaines",
+   "objets": [],
+   "texte": "",
+   "nombre": 3,
+   "nombre2": 5,
+   "choix": [
+    "35",
+    "53",
+    "25"
+   ],
+   "bonne": 0,
+   "indice": "Une barre, c'est 10."
+  },
+  {
+   "id": "s3_03",
+   "salle": 3,
+   "genre": "maths",
+   "consigne": "Quel est ce nombre ?",
+   "voix": "q_s3_03",
+   "visuel": "dizaines",
+   "objets": [],
+   "texte": "",
+   "nombre": 4,
+   "nombre2": 1,
+   "choix": [
+    "41",
+    "14",
+    "51"
+   ],
+   "bonne": 0,
+   "indice": "Une barre, c'est 10."
+  },
+  {
+   "id": "s3_04",
+   "salle": 3,
+   "genre": "maths",
+   "consigne": "Quel est ce nombre ?",
+   "voix": "q_s3_04",
+   "visuel": "dizaines",
+   "objets": [],
+   "texte": "",
+   "nombre": 5,
+   "nombre2": 6,
+   "choix": [
+    "56",
+    "46",
+    "65"
+   ],
+   "bonne": 0,
+   "indice": "Une barre, c'est 10."
+  },
+  {
+   "id": "s3_05",
+   "salle": 3,
+   "genre": "maths",
+   "consigne": "Le double de 4 ?",
+   "voix": "q_s3_05",
+   "visuel": "operation",
+   "objets": [],
+   "texte": "4 + 4 = ?",
+   "nombre": 4,
+   "nombre2": 4,
+   "choix": [
+    "10",
+    "8",
+    "6"
+   ],
+   "bonne": 1,
+   "indice": "C'est 4 et encore 4."
+  },
+  {
+   "id": "s3_06",
+   "salle": 3,
+   "genre": "maths",
+   "consigne": "Le double de 5 ?",
+   "voix": "q_s3_06",
+   "visuel": "operation",
+   "objets": [],
+   "texte": "5 + 5 = ?",
+   "nombre": 5,
+   "nombre2": 5,
+   "choix": [
+    "7",
+    "10",
+    "15"
+   ],
+   "bonne": 1,
+   "indice": "C'est 5 et encore 5."
+  },
+  {
+   "id": "s3_07",
+   "salle": 3,
+   "genre": "maths",
+   "consigne": "Le double de 6 ?",
+   "voix": "q_s3_07",
+   "visuel": "operation",
+   "objets": [],
+   "texte": "6 + 6 = ?",
+   "nombre": 6,
+   "nombre2": 6,
+   "choix": [
+    "12",
+    "14",
+    "10"
+   ],
+   "bonne": 0,
+   "indice": "C'est 6 et encore 6."
+  },
+  {
+   "id": "s3_08",
+   "salle": 3,
+   "genre": "maths",
+   "consigne": "Calcule.",
+   "voix": "q_s3_08",
+   "visuel": "operation",
+   "objets": [],
+   "texte": "7 + 4 = ?",
+   "nombre": 7,
+   "nombre2": 4,
+   "choix": [
+    "10",
+    "11",
+    "12"
+   ],
+   "bonne": 1,
+   "indice": "Pars de 7 et avance de 4."
+  },
+  {
+   "id": "s3_09",
+   "salle": 3,
+   "genre": "maths",
+   "consigne": "Calcule.",
+   "voix": "q_s3_09",
+   "visuel": "operation",
+   "objets": [],
+   "texte": "8 + 5 = ?",
+   "nombre": 8,
+   "nombre2": 5,
+   "choix": [
+    "12",
+    "13",
+    "14"
+   ],
+   "bonne": 1,
+   "indice": "Pars de 8 et avance de 5."
+  },
+  {
+   "id": "s3_10",
+   "salle": 3,
+   "genre": "maths",
+   "consigne": "Calcule.",
+   "voix": "q_s3_10",
+   "visuel": "operation",
+   "objets": [],
+   "texte": "30 + 4 = ?",
+   "nombre": 30,
+   "nombre2": 4,
+   "choix": [
+    "70",
+    "34",
+    "43"
+   ],
+   "bonne": 1,
+   "indice": "Pars de 30 et avance de 4."
+  },
+  {
+   "id": "s3_11",
+   "salle": 3,
+   "genre": "maths",
+   "consigne": "Calcule.",
+   "voix": "q_s3_11",
+   "visuel": "operation",
+   "objets": [],
+   "texte": "10 - 4 = ?",
+   "nombre": 10,
+   "nombre2": 4,
+   "choix": [
+    "5",
+    "7",
+    "6"
+   ],
+   "bonne": 2,
+   "indice": "Pars de 10 et recule de 4."
+  },
+  {
+   "id": "s3_12",
+   "salle": 3,
+   "genre": "logique",
+   "consigne": "Quel nombre manque ?",
+   "voix": "q_s3_12",
+   "visuel": "suite",
+   "objets": [
+    "27",
+    "28",
+    "29",
+    "?",
+    "31"
+   ],
+   "texte": "",
+   "nombre": 0,
+   "nombre2": 0,
+   "choix": [
+    "30",
+    "20",
+    "40"
+   ],
+   "bonne": 0,
+   "indice": "Après vingt-neuf..."
+  },
+  {
+   "id": "s3_13",
+   "salle": 3,
+   "genre": "logique",
+   "consigne": "Quel nombre manque ?",
+   "voix": "q_s3_13",
+   "visuel": "suite",
+   "objets": [
+    "10",
+    "20",
+    "30",
+    "?"
+   ],
+   "texte": "",
+   "nombre": 0,
+   "nombre2": 0,
+   "choix": [
+    "50",
+    "40",
+    "31"
+   ],
+   "bonne": 1,
+   "indice": "On avance de 10."
+  },
+  {
+   "id": "s3_14",
+   "salle": 3,
+   "genre": "maths",
+   "consigne": "Touche le plus grand nombre.",
+   "voix": "q_s3_14",
+   "visuel": "operation",
+   "objets": [],
+   "texte": "le plus grand",
+   "nombre": 0,
+   "nombre2": 0,
+   "choix": [
+    "24",
+    "39",
+    "42"
+   ],
+   "bonne": 2,
+   "indice": "Regarde d'abord les dizaines."
+  },
+  {
+   "id": "s3_15",
+   "salle": 3,
+   "genre": "logique",
+   "consigne": "Que vient après ?",
+   "voix": "q_s3_15",
+   "visuel": "suite",
+   "objets": [
+    "img:pyramide",
+    "img:soleil",
+    "img:soleil",
+    "img:scarabee",
+    "img:pyramide",
+    "img:soleil",
+    "img:soleil",
+    "?"
+   ],
+   "texte": "",
+   "nombre": 0,
+   "nombre2": 0,
+   "choix": [
+    "img:scarabee",
+    "img:pyramide",
+    "img:soleil"
+   ],
+   "bonne": 0,
+   "indice": "Dis les dessins à voix haute."
+  },
+  {
+   "id": "s3_16",
+   "salle": 3,
+   "genre": "lecture",
+   "consigne": "Le mot est effacé !",
+   "voix": "q_s3_16",
+   "visuel": "mot",
+   "objets": [
+    "mouton"
+   ],
+   "texte": "m_ton",
+   "nombre": 0,
+   "nombre2": 0,
+   "choix": [
+    "ou",
+    "oi",
+    "an"
+   ],
+   "bonne": 0,
+   "indice": "Dis le mot tout doucement."
+  },
+  {
+   "id": "s3_17",
+   "salle": 3,
+   "genre": "lecture",
+   "consigne": "Le mot est effacé !",
+   "voix": "q_s3_17",
+   "visuel": "mot",
+   "objets": [
+    "ballon"
+   ],
+   "texte": "ball_",
+   "nombre": 0,
+   "nombre2": 0,
+   "choix": [
+    "ou",
+    "on",
+    "an"
+   ],
+   "bonne": 1,
+   "indice": "Dis le mot tout doucement."
+  },
+  {
+   "id": "s3_18",
+   "salle": 3,
+   "genre": "lecture",
+   "consigne": "Le mot est effacé !",
+   "voix": "q_s3_18",
+   "visuel": "mot",
+   "objets": [
+    "cheval"
+   ],
+   "texte": "_eval",
+   "nombre": 0,
+   "nombre2": 0,
+   "choix": [
+    "ch",
+    "v",
+    "f"
+   ],
+   "bonne": 0,
+   "indice": "Dis le mot tout doucement."
+  },
+  {
+   "id": "s3_19",
+   "salle": 3,
+   "genre": "lecture",
+   "consigne": "Le mot est effacé !",
+   "voix": "q_s3_19",
+   "visuel": "mot",
+   "objets": [
+    "loup"
+   ],
+   "texte": "l_p",
+   "nombre": 0,
+   "nombre2": 0,
+   "choix": [
+    "a",
+    "on",
+    "ou"
+   ],
+   "bonne": 2,
+   "indice": "Dis le mot tout doucement."
+  },
+  {
+   "id": "s3_20",
+   "salle": 3,
+   "genre": "lecture",
+   "consigne": "Lis et touche l'image.",
+   "voix": "q_s3_20",
+   "visuel": "texte",
+   "objets": [],
+   "texte": "poule",
+   "nombre": 0,
+   "nombre2": 0,
+   "choix": [
+    "img:poule",
+    "img:loup",
+    "img:poisson"
+   ],
+   "bonne": 0,
+   "indice": "Lis le début du mot."
+  },
+  {
+   "id": "s3_21",
+   "salle": 3,
+   "genre": "lecture",
+   "consigne": "Lis et touche l'image.",
+   "voix": "q_s3_21",
+   "visuel": "texte",
+   "objets": [],
+   "texte": "mouche",
+   "nombre": 0,
+   "nombre2": 0,
+   "choix": [
+    "img:mouton",
+    "img:loup",
+    "img:mouche"
+   ],
+   "bonne": 2,
+   "indice": "Lis le début du mot."
+  },
+  {
+   "id": "s4_01",
+   "salle": 4,
+   "genre": "maths",
+   "consigne": "Quel signe va ici ?",
+   "voix": "q_s4_01",
+   "visuel": "operation",
+   "objets": [],
+   "texte": "49 ? 53",
+   "nombre": 0,
+   "nombre2": 0,
+   "choix": [
+    "<",
+    ">",
+    "="
+   ],
+   "bonne": 0,
+   "indice": "Le bec s'ouvre vers le plus grand."
+  },
+  {
+   "id": "s4_02",
+   "salle": 4,
+   "genre": "maths",
+   "consigne": "Quel signe va ici ?",
+   "voix": "q_s4_02",
+   "visuel": "operation",
+   "objets": [],
+   "texte": "72 ? 27",
+   "nombre": 0,
+   "nombre2": 0,
+   "choix": [
+    "=",
+    ">",
+    "<"
+   ],
+   "bonne": 1,
+   "indice": "Le bec s'ouvre vers le plus grand."
+  },
+  {
+   "id": "s4_03",
+   "salle": 4,
+   "genre": "maths",
+   "consigne": "Quel signe va ici ?",
+   "voix": "q_s4_03",
+   "visuel": "operation",
+   "objets": [],
+   "texte": "60 ? 60",
+   "nombre": 0,
+   "nombre2": 0,
+   "choix": [
+    ">",
+    "=",
+    "<"
+   ],
+   "bonne": 1,
+   "indice": "Le bec s'ouvre vers le plus grand."
+  },
+  {
+   "id": "s4_04",
+   "salle": 4,
+   "genre": "maths",
+   "consigne": "Touche le plus grand nombre.",
+   "voix": "q_s4_04",
+   "visuel": "operation",
+   "objets": [],
+   "texte": "le plus grand",
+   "nombre": 0,
+   "nombre2": 0,
+   "choix": [
+    "70",
+    "76",
+    "67"
+   ],
+   "bonne": 1,
+   "indice": "Regarde d'abord les dizaines."
+  },
+  {
+   "id": "s4_05",
+   "salle": 4,
+   "genre": "maths",
+   "consigne": "Touche le plus petit nombre.",
+   "voix": "q_s4_05",
+   "visuel": "operation",
+   "objets": [],
+   "texte": "le plus petit",
+   "nombre": 0,
+   "nombre2": 0,
+   "choix": [
+    "85",
+    "58",
+    "80"
+   ],
+   "bonne": 1,
+   "indice": "Regarde d'abord les dizaines."
+  },
+  {
+   "id": "s4_06",
+   "salle": 4,
+   "genre": "maths",
+   "consigne": "Quel est ce nombre ?",
+   "voix": "q_s4_06",
+   "visuel": "dizaines",
+   "objets": [],
+   "texte": "",
+   "nombre": 7,
+   "nombre2": 4,
+   "choix": [
+    "47",
+    "74",
+    "64"
+   ],
+   "bonne": 1,
+   "indice": "Une barre, c'est 10."
+  },
+  {
+   "id": "s4_07",
+   "salle": 4,
+   "genre": "maths",
+   "consigne": "Quel est ce nombre ?",
+   "voix": "q_s4_07",
+   "visuel": "dizaines",
+   "objets": [],
+   "texte": "",
+   "nombre": 9,
+   "nombre2": 2,
+   "choix": [
+    "29",
+    "82",
+    "92"
+   ],
+   "bonne": 2,
+   "indice": "Une barre, c'est 10."
+  },
+  {
+   "id": "s4_08",
+   "salle": 4,
+   "genre": "maths",
+   "consigne": "Calcule.",
+   "voix": "q_s4_08",
+   "visuel": "operation",
+   "objets": [],
+   "texte": "37 + 10 = ?",
+   "nombre": 37,
+   "nombre2": 10,
+   "choix": [
+    "38",
+    "47",
+    "57"
+   ],
+   "bonne": 1,
+   "indice": "Pars de 37 et avance de 10."
+  },
+  {
+   "id": "s4_09",
+   "salle": 4,
+   "genre": "maths",
+   "consigne": "Calcule.",
+   "voix": "q_s4_09",
+   "visuel": "operation",
+   "objets": [],
+   "texte": "26 + 3 = ?",
+   "nombre": 26,
+   "nombre2": 3,
+   "choix": [
+    "29",
+    "56",
+    "28"
+   ],
+   "bonne": 0,
+   "indice": "Pars de 26 et avance de 3."
+  },
+  {
+   "id": "s4_10",
+   "salle": 4,
+   "genre": "maths",
+   "consigne": "Calcule.",
+   "voix": "q_s4_10",
+   "visuel": "operation",
+   "objets": [],
+   "texte": "9 + 6 = ?",
+   "nombre": 9,
+   "nombre2": 6,
+   "choix": [
+    "14",
+    "15",
+    "16"
+   ],
+   "bonne": 1,
+   "indice": "Pars de 9 et avance de 6."
+  },
+  {
+   "id": "s4_11",
+   "salle": 4,
+   "genre": "maths",
+   "consigne": "Calcule.",
+   "voix": "q_s4_11",
+   "visuel": "operation",
+   "objets": [],
+   "texte": "17 - 2 = ?",
+   "nombre": 17,
+   "nombre2": 2,
+   "choix": [
+    "19",
+    "14",
+    "15"
+   ],
+   "bonne": 2,
+   "indice": "Pars de 17 et recule de 2."
+  },
+  {
+   "id": "s4_12",
+   "salle": 4,
+   "genre": "maths",
+   "consigne": "Calcule.",
+   "voix": "q_s4_12",
+   "visuel": "operation",
+   "objets": [],
+   "texte": "45 - 10 = ?",
+   "nombre": 45,
+   "nombre2": 10,
+   "choix": [
+    "35",
+    "55",
+    "44"
+   ],
+   "bonne": 0,
+   "indice": "Pars de 45 et recule de 10."
+  },
+  {
+   "id": "s4_13",
+   "salle": 4,
+   "genre": "maths",
+   "consigne": "Le double de 20 ?",
+   "voix": "q_s4_13",
+   "visuel": "operation",
+   "objets": [],
+   "texte": "20 + 20 = ?",
+   "nombre": 20,
+   "nombre2": 20,
+   "choix": [
+    "22",
+    "40",
+    "30"
+   ],
+   "bonne": 1,
+   "indice": "C'est 20 et encore 20."
+  },
+  {
+   "id": "s4_14",
+   "salle": 4,
+   "genre": "logique",
+   "consigne": "Quel nombre manque ?",
+   "voix": "q_s4_14",
+   "visuel": "suite",
+   "objets": [
+    "68",
+    "69",
+    "?",
+    "71"
+   ],
+   "texte": "",
+   "nombre": 0,
+   "nombre2": 0,
+   "choix": [
+    "80",
+    "70",
+    "60"
+   ],
+   "bonne": 1,
+   "indice": "Après soixante-neuf..."
+  },
+  {
+   "id": "s4_15",
+   "salle": 4,
+   "genre": "logique",
+   "consigne": "Quel nombre manque ?",
+   "voix": "q_s4_15",
+   "visuel": "suite",
+   "objets": [
+    "50",
+    "60",
+    "70",
+    "?"
+   ],
+   "texte": "",
+   "nombre": 0,
+   "nombre2": 0,
+   "choix": [
+    "90",
+    "80",
+    "71"
+   ],
+   "bonne": 1,
+   "indice": "On avance de 10."
+  },
+  {
+   "id": "s4_16",
+   "salle": 4,
+   "genre": "maths",
+   "consigne": "Tu as 5 rubis. Tu trouves 3 rubis. Combien en tout ?",
+   "voix": "q_s4_16",
+   "visuel": "probleme",
+   "objets": [
+    "diamant"
+   ],
+   "texte": "",
+   "nombre": 5,
+   "nombre2": 3,
+   "choix": [
+    "7",
+    "8",
+    "9"
+   ],
+   "bonne": 1,
+   "indice": "Compte tous les rubis."
+  },
+  {
+   "id": "s4_17",
+   "salle": 4,
+   "genre": "maths",
+   "consigne": "Il y a 9 momies. 4 dorment. Combien jouent ?",
+   "voix": "q_s4_17",
+   "visuel": "probleme",
+   "objets": [
+    "fantome"
+   ],
+   "texte": "",
+   "nombre": 9,
+   "nombre2": -4,
+   "choix": [
+    "6",
+    "5",
+    "4"
+   ],
+   "bonne": 1,
+   "indice": "Enlève celles qui dorment."
+  },
+  {
+   "id": "s4_18",
+   "salle": 4,
+   "genre": "lecture",
+   "consigne": "Le mot est effacé !",
+   "voix": "q_s4_18",
+   "visuel": "mot",
+   "objets": [
+    "chapeau"
+   ],
+   "texte": "chap_",
+   "nombre": 0,
+   "nombre2": 0,
+   "choix": [
+    "ou",
+    "eau",
+    "in"
+   ],
+   "bonne": 1,
+   "indice": "Dis le mot tout doucement."
+  },
+  {
+   "id": "s4_19",
+   "salle": 4,
+   "genre": "lecture",
+   "consigne": "Le mot est effacé !",
+   "voix": "q_s4_19",
+   "visuel": "mot",
+   "objets": [
+    "poisson"
+   ],
+   "texte": "p_sson",
+   "nombre": 0,
+   "nombre2": 0,
+   "choix": [
+    "an",
+    "ou",
+    "oi"
+   ],
+   "bonne": 2,
+   "indice": "Dis le mot tout doucement."
+  },
+  {
+   "id": "s4_20",
+   "salle": 4,
+   "genre": "lecture",
+   "consigne": "Le mot est effacé !",
+   "voix": "q_s4_20",
+   "visuel": "mot",
+   "objets": [
+    "singe"
+   ],
+   "texte": "s_ge",
+   "nombre": 0,
+   "nombre2": 0,
+   "choix": [
+    "in",
+    "on",
+    "ou"
+   ],
+   "bonne": 0,
+   "indice": "Dis le mot tout doucement."
+  },
+  {
+   "id": "s4_21",
+   "salle": 4,
+   "genre": "lecture",
+   "consigne": "Lis et touche l'image.",
+   "voix": "q_s4_21",
+   "visuel": "texte",
+   "objets": [],
+   "texte": "Il nage dans l'eau.",
+   "nombre": 0,
+   "nombre2": 0,
+   "choix": [
+    "img:cheval",
+    "img:poisson",
+    "img:poule"
+   ],
+   "bonne": 1,
+   "indice": "Lis chaque mot, sans te presser."
+  },
+  {
+   "id": "s4_22",
+   "salle": 4,
+   "genre": "lecture",
+   "consigne": "Lis et touche l'image.",
+   "voix": "q_s4_22",
+   "visuel": "texte",
+   "objets": [],
+   "texte": "Elle brille la nuit.",
+   "nombre": 0,
+   "nombre2": 0,
+   "choix": [
+    "img:tomate",
+    "img:lune",
+    "img:robe"
+   ],
+   "bonne": 1,
+   "indice": "Lis chaque mot, sans te presser."
+  },
+  {
+   "id": "s5_01",
+   "salle": 5,
+   "genre": "maths",
+   "consigne": "Calcule.",
+   "voix": "q_s5_01",
+   "visuel": "operation",
+   "objets": [],
+   "texte": "25 + 30 = ?",
+   "nombre": 25,
+   "nombre2": 30,
+   "choix": [
+    "45",
+    "55",
+    "28"
+   ],
+   "bonne": 1,
+   "indice": "Pars de 30 et avance de 25."
+  },
+  {
+   "id": "s5_02",
+   "salle": 5,
+   "genre": "maths",
+   "consigne": "Calcule.",
+   "voix": "q_s5_02",
+   "visuel": "operation",
+   "objets": [],
+   "texte": "34 + 9 = ?",
+   "nombre": 34,
+   "nombre2": 9,
+   "choix": [
+    "33",
+    "44",
+    "43"
+   ],
+   "bonne": 2,
+   "indice": "Pars de 34 et avance de 9."
+  },
+  {
+   "id": "s5_03",
+   "salle": 5,
+   "genre": "maths",
+   "consigne": "Calcule.",
+   "voix": "q_s5_03",
+   "visuel": "operation",
+   "objets": [],
+   "texte": "47 + 8 = ?",
+   "nombre": 47,
+   "nombre2": 8,
+   "choix": [
+    "55",
+    "65",
+    "54"
+   ],
+   "bonne": 0,
+   "indice": "Pars de 47 et avance de 8."
+  },
+  {
+   "id": "s5_04",
+   "salle": 5,
+   "genre": "maths",
+   "consigne": "Calcule.",
+   "voix": "q_s5_04",
+   "visuel": "operation",
+   "objets": [],
+   "texte": "23 + 14 = ?",
+   "nombre": 23,
+   "nombre2": 14,
+   "choix": [
+    "37",
+    "47",
+    "36"
+   ],
+   "bonne": 0,
+   "indice": "Pars de 23 et avance de 14."
+  },
+  {
+   "id": "s5_05",
+   "salle": 5,
+   "genre": "maths",
+   "consigne": "Calcule.",
+   "voix": "q_s5_05",
+   "visuel": "operation",
+   "objets": [],
+   "texte": "50 - 6 = ?",
+   "nombre": 50,
+   "nombre2": 6,
+   "choix": [
+    "46",
+    "56",
+    "44"
+   ],
+   "bonne": 2,
+   "indice": "Pars de 50 et recule de 6."
+  },
+  {
+   "id": "s5_06",
+   "salle": 5,
+   "genre": "maths",
+   "consigne": "Calcule.",
+   "voix": "q_s5_06",
+   "visuel": "operation",
+   "objets": [],
+   "texte": "76 - 30 = ?",
+   "nombre": 76,
+   "nombre2": 30,
+   "choix": [
+    "46",
+    "73",
+    "36"
+   ],
+   "bonne": 0,
+   "indice": "Pars de 76 et recule de 30."
+  },
+  {
+   "id": "s5_07",
+   "salle": 5,
+   "genre": "maths",
+   "consigne": "Pour faire 20, il manque...",
+   "voix": "q_s5_07",
+   "visuel": "complement",
+   "objets": [
+    "scarabee"
+   ],
+   "texte": "14 + ? = 20",
+   "nombre": 14,
+   "nombre2": 20,
+   "choix": [
+    "6",
+    "7",
+    "4"
+   ],
+   "bonne": 0,
+   "indice": "Compte les cases vides."
+  },
+  {
+   "id": "s5_08",
+   "salle": 5,
+   "genre": "maths",
+   "consigne": "Le double de 9 ?",
+   "voix": "q_s5_08",
+   "visuel": "operation",
+   "objets": [],
+   "texte": "9 + 9 = ?",
+   "nombre": 9,
+   "nombre2": 9,
+   "choix": [
+    "18",
+    "19",
+    "16"
+   ],
+   "bonne": 0,
+   "indice": "C'est 9 et encore 9."
+  },
+  {
+   "id": "s5_09",
+   "salle": 5,
+   "genre": "maths",
+   "consigne": "Quel signe va ici ?",
+   "voix": "q_s5_09",
+   "visuel": "operation",
+   "objets": [],
+   "texte": "89 ? 98",
+   "nombre": 0,
+   "nombre2": 0,
+   "choix": [
+    "=",
+    ">",
+    "<"
+   ],
+   "bonne": 2,
+   "indice": "Le bec s'ouvre vers le plus grand."
+  },
+  {
+   "id": "s5_10",
+   "salle": 5,
+   "genre": "logique",
+   "consigne": "Quel nombre manque ?",
+   "voix": "q_s5_10",
+   "visuel": "suite",
+   "objets": [
+    "85",
+    "80",
+    "75",
+    "?"
+   ],
+   "texte": "",
+   "nombre": 0,
+   "nombre2": 0,
+   "choix": [
+    "74",
+    "70",
+    "65"
+   ],
+   "bonne": 1,
+   "indice": "On recule de 5."
+  },
+  {
+   "id": "s5_11",
+   "salle": 5,
+   "genre": "logique",
+   "consigne": "Quel nombre manque ?",
+   "voix": "q_s5_11",
+   "visuel": "suite",
+   "objets": [
+    "97",
+    "98",
+    "99",
+    "?"
+   ],
+   "texte": "",
+   "nombre": 0,
+   "nombre2": 0,
+   "choix": [
+    "110",
+    "90",
+    "100"
+   ],
+   "bonne": 2,
+   "indice": "C'est un nombre à 3 chiffres !"
+  },
+  {
+   "id": "s5_12",
+   "salle": 5,
+   "genre": "maths",
+   "consigne": "3 coffres. 5 rubis dans chaque coffre. Combien de rubis ?",
+   "voix": "q_s5_12",
+   "visuel": "probleme",
+   "objets": [
+    "diamant"
+   ],
+   "texte": "",
+   "nombre": 5,
+   "nombre2": 103,
+   "choix": [
+    "8",
+    "10",
+    "15"
+   ],
+   "bonne": 2,
+   "indice": "5 et 5 et encore 5."
+  },
+  {
+   "id": "s5_13",
+   "salle": 5,
+   "genre": "maths",
+   "consigne": "Tu as 20 pièces. Tu en donnes 6. Combien en as-tu ?",
+   "voix": "q_s5_13",
+   "visuel": "probleme",
+   "objets": [
+    "piece"
+   ],
+   "texte": "",
+   "nombre": 20,
+   "nombre2": -6,
+   "choix": [
+    "26",
+    "14",
+    "16"
+   ],
+   "bonne": 1,
+   "indice": "20, c'est 10 et 10."
+  },
+  {
+   "id": "s5_14",
+   "salle": 5,
+   "genre": "lecture",
+   "consigne": "Le mot est effacé !",
+   "voix": "q_s5_14",
+   "visuel": "mot",
+   "objets": [
+    "abeille"
+   ],
+   "texte": "ab_e",
+   "nombre": 0,
+   "nombre2": 0,
+   "choix": [
+    "ail",
+    "eill",
+    "ouill"
+   ],
+   "bonne": 1,
+   "indice": "Dis le mot tout doucement."
+  },
+  {
+   "id": "s5_15",
+   "salle": 5,
+   "genre": "lecture",
+   "consigne": "Le mot est effacé !",
+   "voix": "q_s5_15",
+   "visuel": "mot",
+   "objets": [
+    "bateau"
+   ],
+   "texte": "bat_",
+   "nombre": 0,
+   "nombre2": 0,
+   "choix": [
+    "eau",
+    "eu",
+    "oi"
+   ],
+   "bonne": 0,
+   "indice": "Dis le mot tout doucement."
+  },
+  {
+   "id": "s5_16",
+   "salle": 5,
+   "genre": "lecture",
+   "consigne": "Le mot est effacé !",
+   "voix": "q_s5_16",
+   "visuel": "mot",
+   "objets": [
+    "etoile"
+   ],
+   "texte": "ét_le",
+   "nombre": 0,
+   "nombre2": 0,
+   "choix": [
+    "ou",
+    "on",
+    "oi"
+   ],
+   "bonne": 2,
+   "indice": "Dis le mot tout doucement."
+  },
+  {
+   "id": "s5_17",
+   "salle": 5,
+   "genre": "lecture",
+   "consigne": "Lis et touche l'image.",
+   "voix": "q_s5_17",
+   "visuel": "texte",
+   "objets": [],
+   "texte": "Il a huit pattes et une toile.",
+   "nombre": 0,
+   "nombre2": 0,
+   "choix": [
+    "img:serpent",
+    "img:araignee",
+    "img:abeille"
+   ],
+   "bonne": 1,
+   "indice": "Lis chaque mot, sans te presser."
+  },
+  {
+   "id": "s5_18",
+   "salle": 5,
+   "genre": "lecture",
+   "consigne": "Lis et touche l'image.",
+   "voix": "q_s5_18",
+   "visuel": "texte",
+   "objets": [],
+   "texte": "Le roi la porte sur la tête.",
+   "nombre": 0,
+   "nombre2": 0,
+   "choix": [
+    "img:cle",
+    "img:ballon",
+    "img:couronne"
+   ],
+   "bonne": 2,
+   "indice": "Lis chaque mot, sans te presser."
+  },
+  {
+   "id": "s5_19",
+   "salle": 5,
+   "genre": "lecture",
+   "consigne": "Lis et touche l'image.",
+   "voix": "q_s5_19",
+   "visuel": "texte",
+   "objets": [],
+   "texte": "Elle a une carapace verte.",
+   "nombre": 0,
+   "nombre2": 0,
+   "choix": [
+    "img:abeille",
+    "img:tortue",
+    "img:souris"
+   ],
+   "bonne": 1,
+   "indice": "Lis chaque mot, sans te presser."
+  },
+  {
+   "id": "s5_20",
+   "salle": 5,
+   "genre": "lecture",
+   "consigne": "Lis et touche l'image.",
+   "voix": "q_s5_20",
+   "visuel": "texte",
+   "objets": [],
+   "texte": "Il miaule et il aime le lait.",
+   "nombre": 0,
+   "nombre2": 0,
+   "choix": [
+    "img:canard",
+    "img:chat",
+    "img:loup"
+   ],
+   "bonne": 1,
+   "indice": "Lis chaque mot, sans te presser."
+  }
+ ],
+ "scenes": [
+  {
+   "cle": "intro",
+   "lignes": [
+    {
+     "qui": "bastet",
+     "texte": "Miaou ! Je suis Bastet.",
+     "voix": "d_intro_1"
+    },
+    {
+     "qui": "bastet",
+     "texte": "Tu es un explorateur !",
+     "voix": "d_intro_2"
+    },
+    {
+     "qui": "bastet",
+     "texte": "Cinq dieux ont des cadeaux pour toi.",
+     "voix": "d_intro_3"
+    },
+    {
+     "qui": "bastet",
+     "texte": "Prends ta torche. On y va !",
+     "voix": "d_intro_4"
+    }
+   ]
+  },
+  {
+   "cle": "sauter",
+   "lignes": [
+    {
+     "qui": "bastet",
+     "texte": "Saute avec la barre espace !",
+     "voix": "d_sauter_1"
+    }
+   ]
+  },
+  {
+   "cle": "torche",
+   "lignes": [
+    {
+     "qui": "bastet",
+     "texte": "Une araignée ! Ta torche lui fait peur.",
+     "voix": "d_torche_1"
+    }
+   ]
+  },
+  {
+   "cle": "enigme",
+   "lignes": [
+    {
+     "qui": "bastet",
+     "texte": "Une tablette magique !",
+     "voix": "d_enigme_1"
+    },
+    {
+     "qui": "bastet",
+     "texte": "Réponds et la porte s'ouvre.",
+     "voix": "d_enigme_2"
+    }
+   ]
+  },
+  {
+   "cle": "lasso",
+   "lignes": [
+    {
+     "qui": "bastet",
+     "texte": "Tu vois l'anneau ? Lance ton lasso !",
+     "voix": "d_lasso_1"
+    }
+   ]
+  },
+  {
+   "cle": "epee",
+   "lignes": [
+    {
+     "qui": "bastet",
+     "texte": "Un squelette ! Prends ton épée !",
+     "voix": "d_epee_1"
+    }
+   ]
+  },
+  {
+   "cle": "arc",
+   "lignes": [
+    {
+     "qui": "bastet",
+     "texte": "Vise la cible avec ton arc !",
+     "voix": "d_arc_1"
+    }
+   ]
+  },
+  {
+   "cle": "ailes",
+   "lignes": [
+    {
+     "qui": "bastet",
+     "texte": "Saute deux fois : tu voles !",
+     "voix": "d_ailes_1"
+    }
+   ]
+  },
+  {
+   "cle": "coeurs",
+   "lignes": [
+    {
+     "qui": "bastet",
+     "texte": "Ce n'est rien. On recommence !",
+     "voix": "d_coeurs_1"
+    }
+   ]
+  },
+  {
+   "cle": "vide",
+   "lignes": [
+    {
+     "qui": "bastet",
+     "texte": "Oups ! Je te rattrape.",
+     "voix": "d_vide_1"
+    }
+   ]
+  },
+  {
+   "cle": "dieu1",
+   "lignes": [
+    {
+     "qui": "khepri",
+     "texte": "Je suis Khépri, le scarabée.",
+     "voix": "d_dieu1_1"
+    },
+    {
+     "qui": "khepri",
+     "texte": "Trois énigmes, et le lasso est à toi !",
+     "voix": "d_dieu1_2"
+    }
+   ]
+  },
+  {
+   "cle": "don1",
+   "lignes": [
+    {
+     "qui": "khepri",
+     "texte": "Bravo ! Voici le lasso.",
+     "voix": "d_don1_1"
+    }
+   ]
+  },
+  {
+   "cle": "dieu2",
+   "lignes": [
+    {
+     "qui": "anubis",
+     "texte": "Je suis Anubis, le chacal.",
+     "voix": "d_dieu2_1"
+    },
+    {
+     "qui": "anubis",
+     "texte": "Trois énigmes, et l'épée est à toi !",
+     "voix": "d_dieu2_2"
+    }
+   ]
+  },
+  {
+   "cle": "don2",
+   "lignes": [
+    {
+     "qui": "anubis",
+     "texte": "Bravo ! Voici l'épée.",
+     "voix": "d_don2_1"
+    }
+   ]
+  },
+  {
+   "cle": "dieu3",
+   "lignes": [
+    {
+     "qui": "thot",
+     "texte": "Je suis Thot, l'ibis.",
+     "voix": "d_dieu3_1"
+    },
+    {
+     "qui": "thot",
+     "texte": "Trois énigmes, et l'arc est à toi !",
+     "voix": "d_dieu3_2"
+    }
+   ]
+  },
+  {
+   "cle": "don3",
+   "lignes": [
+    {
+     "qui": "thot",
+     "texte": "Bravo ! Voici l'arc.",
+     "voix": "d_don3_1"
+    }
+   ]
+  },
+  {
+   "cle": "dieu4",
+   "lignes": [
+    {
+     "qui": "horus",
+     "texte": "Je suis Horus, le faucon.",
+     "voix": "d_dieu4_1"
+    },
+    {
+     "qui": "horus",
+     "texte": "Trois énigmes, et tu auras mes ailes !",
+     "voix": "d_dieu4_2"
+    }
+   ]
+  },
+  {
+   "cle": "don4",
+   "lignes": [
+    {
+     "qui": "horus",
+     "texte": "Bravo ! Voici mes ailes.",
+     "voix": "d_don4_1"
+    }
+   ]
+  },
+  {
+   "cle": "dieu5",
+   "lignes": [
+    {
+     "qui": "ra",
+     "texte": "Je suis Râ, le soleil.",
+     "voix": "d_dieu5_1"
+    },
+    {
+     "qui": "ra",
+     "texte": "Tu es arrivé tout en haut !",
+     "voix": "d_dieu5_2"
+    },
+    {
+     "qui": "ra",
+     "texte": "Encore trois énigmes !",
+     "voix": "d_dieu5_3"
+    }
+   ]
+  },
+  {
+   "cle": "don5",
+   "lignes": [
+    {
+     "qui": "ra",
+     "texte": "Bravo ! Tu es le roi du soleil !",
+     "voix": "d_don5_1"
+    },
+    {
+     "qui": "ra",
+     "texte": "Voici la couronne de pharaon.",
+     "voix": "d_don5_2"
+    }
+   ]
+  },
+  {
+   "cle": "fin",
+   "lignes": [
+    {
+     "qui": "bastet",
+     "texte": "Tu as réussi ! Miaou !",
+     "voix": "d_fin_1"
+    },
+    {
+     "qui": "bastet",
+     "texte": "Tu es le roi de la pyramide !",
+     "voix": "d_fin_2"
+    }
+   ]
+  }
+ ],
+ "nbBravos": 6,
+ "bravos": [
+  "Bravo !",
+  "Super !",
+  "Oui, c'est ça !",
+  "Génial !",
+  "Bien joué !",
+  "Tu es très fort !"
+ ],
+ "essais": [
+  "Presque ! Essaie encore.",
+  "Pas tout à fait. Regarde bien.",
+  "Tu y es presque !"
+ ]
+}
