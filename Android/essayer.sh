@@ -16,7 +16,7 @@ echo no | avdmanager create avd -n essai -k "$image" -d pixel_6 >/dev/null
 reglages="$ANDROID_AVD_HOME/essai.avd/config.ini"
 sed -i '/^hw.lcd\|^hw.keyboard\|^skin/d' "$reglages"
 printf 'hw.lcd.width=360\nhw.lcd.height=800\nhw.lcd.density=160\nhw.keyboard=yes\n' >> "$reglages"
-emulator -avd essai -no-window -no-audio -no-boot-anim -no-snapshot -no-metrics -gpu swiftshader_indirect -memory 6144 -cores 4 > "$photos/telephone.txt" 2>&1 &
+emulator -avd essai -no-window -no-audio -no-boot-anim -no-snapshot -no-metrics -gpu swangle_indirect -memory 6144 -cores 4 > "$photos/telephone.txt" 2>&1 &
 
 emulateur=$!
 sleep 5; kill -0 $emulateur || { cat "$photos/telephone.txt"; exit 1; }
@@ -26,6 +26,11 @@ timeout 300 adb shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 
 adb shell settings put global window_animation_scale 0
 adb shell dumpsys package com.google.android.webview | grep -m1 versionName || true
 adb install "$apk"
+
+# si le téléphone virtuel se bloque, on s'arrête au lieu d'attendre
+adb() { timeout 60 "$ANDROID_HOME/platform-tools/adb" "$@"; }
+( while sleep 5; do command adb logcat -d -v time > "$photos/journal_en_cours.txt" 2>/dev/null || true; done ) &
+suivi=$!; trap 'kill $suivi 2>/dev/null || true' EXIT
 adb logcat -c
 
 n=0
@@ -34,7 +39,7 @@ appuie() { adb shell input tap "$1" "$2"; sleep "${3:-3}"; }
 vivant() { adb shell pidof $nom >/dev/null || { echo "le jeu s'est arrêté"; adb logcat -d > "$photos/journal.txt"; exit 1; }; }
 lance()  {
     adb logcat -c; adb shell am start -W -n $nom/.Jeu | grep -E "Status|TotalTime"
-    timeout 240 adb shell 'while ! logcat -d -s Pyramidon:V | grep -q "est pret"; do sleep 2; done' || { photo bloque; adb logcat -d > "$photos/journal.txt"; exit 1; }
+    timeout 240 "$ANDROID_HOME/platform-tools/adb" shell 'while ! logcat -d -s Pyramidon:V | grep -q "est pret"; do sleep 2; done' || { photo bloque; adb logcat -d > "$photos/journal.txt"; exit 1; }
     sleep 12; vivant
 }
 son() { adb shell dumpsys audio | grep -A40 "players:" | grep -i "state:" | grep -o "u/pid:[0-9/]*\|state:[a-z]*" | tr '\n' ' '; echo; }
