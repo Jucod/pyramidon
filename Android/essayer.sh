@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Installe l'APK sur un téléphone virtuel, joue un peu, et prend des photos.
-#   essayer.sh <fichier.apk> <dossier des photos> [affichage] [version d'Android]
+#   essayer.sh <fichier.apk> <dossier des photos> [affichage] [version d'Android] [options du téléphone]
 set -euo pipefail
-apk=$1 photos=$2 affichage=${3:-lavapipe} version=${4:-34} nom=com.jucod.pyramidon
+apk=$1 photos=$2 affichage=${3:-lavapipe} version=${4:-34} options=${5:-} nom=com.jucod.pyramidon
 mkdir -p "$photos"
 export ANDROID_AVD_HOME="$HOME/.android/avd"; mkdir -p "$ANDROID_AVD_HOME"
 export PATH="$ANDROID_HOME/emulator:$ANDROID_HOME/platform-tools:$ANDROID_HOME/cmdline-tools/latest/bin:$PATH"
@@ -16,7 +16,7 @@ echo no | avdmanager create avd -n essai -k "$image" -d pixel_6 >/dev/null
 reglages="$ANDROID_AVD_HOME/essai.avd/config.ini"
 sed -i '/^hw.lcd\|^hw.keyboard\|^skin/d' "$reglages"
 printf 'hw.lcd.width=360\nhw.lcd.height=800\nhw.lcd.density=160\nhw.keyboard=yes\n' >> "$reglages"
-emulator -avd essai -no-window -no-audio -no-boot-anim -no-snapshot -no-metrics -gpu "$affichage" -memory 6144 -cores 4 > "$photos/telephone.txt" 2>&1 &
+emulator -avd essai -no-window -no-boot-anim -no-snapshot -no-metrics $options -gpu "$affichage" -memory 6144 -cores 4 > "$photos/telephone.txt" 2>&1 &
 
 emulateur=$!
 sleep 5; kill -0 $emulateur || { cat "$photos/telephone.txt"; exit 1; }
@@ -25,6 +25,10 @@ timeout 120 adb wait-for-device
 timeout 300 adb shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done'
 adb shell settings put global window_animation_scale 0
 adb shell dumpsys package com.google.android.webview | grep -m1 versionName || true
+if [ "$apk" = aucun ]; then       # pour savoir si le téléphone virtuel tient debout tout seul
+    for i in 1 2 3 4 5 6 7 8 9 10; do sleep 12; "$ANDROID_HOME/platform-tools/adb" shell uptime; done
+    kill -0 $emulateur && echo "le téléphone virtuel a tenu"; exit
+fi
 adb install "$apk"
 
 # si le téléphone virtuel se bloque, on s'arrête au lieu d'attendre
