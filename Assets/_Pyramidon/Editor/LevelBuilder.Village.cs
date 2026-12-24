@@ -103,7 +103,7 @@ namespace Pyramidon.EditorTools
             foreach (var (x, z, h) in new[] { (-4.8f, 13.2f, 1.2f), (4.8f, 13.2f, 1.2f), (-12.4f, 13.2f, 1.1f), (12.2f, 13f, 1.1f), (22.6f, 14f, 1.2f), (-22f, 3.6f, 1.2f), (30f, -6f, 1.4f), (13.5f, 7.4f, 1.1f) }) Deco(Decor.Kind.Bush, x, 0, z, h);
             foreach (var (x, z) in new[] { (-3.4f, -3.4f), (-5.4f, 3.6f), (6f, 3.4f), (9.4f, -3.2f), (15f, -4f), (-6f, -9f), (4f, -9.4f), (22f, -9.6f), (-15f, 12.4f), (8.6f, 4f), (16.4f, 4.2f), (20.4f, 6.6f), (-20.4f, 6.8f) }) Deco(Decor.Kind.Flowers, x, 0, z, 1.1f);
             // les herbes hautes : on les coupe pour trouver des pièces
-            foreach (var (x, z, n) in new[] { (1f, -8f, 6), (31.5f, -8f, 5), (16f, 7.6f, 5), (-5f, -7.8f, 5) }) Meadow(x, z, n);
+            foreach (var (x, z, n) in new[] { (3.6f, -8.6f, 2), (31.5f, -8f, 5), (16f, 7.6f, 5), (-5.6f, -7.8f, 7) }) Meadow(x, z, n);
             foreach (var (x, z) in new[] { (-5.2f, 14f), (-4.2f, 14.8f), (-18.4f, 2.6f), (24.6f, 2.8f) }) Cask(x, z);
             foreach (var (x, z, h) in new[] { (-70f, 110f, 26f), (0f, 120f, 24f), (70f, 112f, 28f) }) Recolor(Deco(Decor.Kind.Hill, x, -4, z, h), "#9CCBB0");
             foreach (var (x, z, h) in new[] { (-32f, 70f, 11f), (4f, 66f, 12f), (48f, 72f, 12f) }) Recolor(Deco(Decor.Kind.Hill, x, -3, z, h), "#86C878");
