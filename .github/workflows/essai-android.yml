@@ -18,6 +18,14 @@ jobs:
   essayer:
     runs-on: ubuntu-24.04
     timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { affichage: lavapipe, version: 34 }
+          - { affichage: guest, version: 34 }
+          - { affichage: swiftshader_indirect, version: 35 }
+          - { affichage: lavapipe, version: 36 }
     steps:
       - uses: actions/checkout@v7
         with:
@@ -28,10 +36,10 @@ jobs:
         run: gh release download --repo "$GITHUB_REPOSITORY" --pattern Pyramidon.apk
       - name: Jouer sur un téléphone virtuel
         timeout-minutes: 9
-        run: bash Android/essayer.sh Pyramidon.apk photos
+        run: bash Android/essayer.sh Pyramidon.apk photos "${{ matrix.affichage }}" "${{ matrix.version }}"
       - uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: photos
+          name: photos-${{ matrix.affichage }}-${{ matrix.version }}
           path: photos
           retention-days: 7

@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Installe l'APK sur un téléphone virtuel, joue un peu, et prend des photos.
-#   essayer.sh <fichier.apk> <dossier des photos>
+#   essayer.sh <fichier.apk> <dossier des photos> [affichage] [version d'Android]
 set -euo pipefail
-apk=$1 photos=$2 nom=com.jucod.pyramidon
+apk=$1 photos=$2 affichage=${3:-lavapipe} version=${4:-34} nom=com.jucod.pyramidon
 mkdir -p "$photos"
 export ANDROID_AVD_HOME="$HOME/.android/avd"; mkdir -p "$ANDROID_AVD_HOME"
 export PATH="$ANDROID_HOME/emulator:$ANDROID_HOME/platform-tools:$ANDROID_HOME/cmdline-tools/latest/bin:$PATH"
@@ -10,13 +10,13 @@ export PATH="$ANDROID_HOME/emulator:$ANDROID_HOME/platform-tools:$ANDROID_HOME/c
 echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules >/dev/null
 sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
 
-image="system-images;android-34;google_apis;x86_64"
+image="system-images;android-$version;google_apis;x86_64"
 sdkmanager emulator "$image" </dev/null | grep -v '%' || true
 echo no | avdmanager create avd -n essai -k "$image" -d pixel_6 >/dev/null
 reglages="$ANDROID_AVD_HOME/essai.avd/config.ini"
 sed -i '/^hw.lcd\|^hw.keyboard\|^skin/d' "$reglages"
 printf 'hw.lcd.width=360\nhw.lcd.height=800\nhw.lcd.density=160\nhw.keyboard=yes\n' >> "$reglages"
-emulator -avd essai -no-window -no-audio -no-boot-anim -no-snapshot -no-metrics -gpu swangle_indirect -memory 6144 -cores 4 > "$photos/telephone.txt" 2>&1 &
+emulator -avd essai -no-window -no-audio -no-boot-anim -no-snapshot -no-metrics -gpu "$affichage" -memory 6144 -cores 4 > "$photos/telephone.txt" 2>&1 &
 
 emulateur=$!
 sleep 5; kill -0 $emulateur || { cat "$photos/telephone.txt"; exit 1; }
@@ -29,7 +29,7 @@ adb install "$apk"
 
 # si le téléphone virtuel se bloque, on s'arrête au lieu d'attendre
 adb() { timeout 60 "$ANDROID_HOME/platform-tools/adb" "$@"; }
-( while sleep 5; do command adb logcat -d -v time > "$photos/journal_en_cours.txt" 2>/dev/null || true; done ) &
+( while sleep 5; do command adb logcat -d -v time > "$photos/j.tmp" 2>/dev/null && mv "$photos/j.tmp" "$photos/journal_en_cours.txt" || true; done ) &
 suivi=$!; trap 'kill $suivi 2>/dev/null || true' EXIT
 adb logcat -c
 
