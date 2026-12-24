@@ -1,11 +1,12 @@
-# Installe le dernier APK publié sur un téléphone virtuel, joue un peu et garde des photos.
+# Installe le dernier APK publié sur un téléphone virtuel et vérifie que le jeu se charge.
 name: Essai Android
 
 on:
   workflow_dispatch:
-  push:
+  workflow_run:
+    workflows: ["APK Android"]
+    types: [completed]
     branches: [main]
-    paths: ["Android/essayer.sh", ".github/workflows/essai-android.yml"]
 
 permissions:
   contents: read
@@ -16,16 +17,9 @@ concurrency:
 
 jobs:
   essayer:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - { nom: sans-jeu, apk: aucun, options: "-no-audio" }
-          - { nom: avec-son, apk: Pyramidon.apk, options: "" }
-          - { nom: sans-radio, apk: Pyramidon.apk, options: "-no-audio -no-sim -feature -BluetoothEmulation,-VirtioWifi,-Wifi" }
-          - { nom: sans-vulkan, apk: Pyramidon.apk, options: "-no-audio -feature -Vulkan,-GLDirectMem,-GLAsyncSwap" }
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
         with:
@@ -34,12 +28,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh release download --repo "$GITHUB_REPOSITORY" --pattern Pyramidon.apk
-      - name: Jouer sur un téléphone virtuel
-        timeout-minutes: 9
-        run: bash Android/essayer.sh "${{ matrix.apk }}" photos swiftshader_indirect 34 "${{ matrix.options }}"
+      - name: Lancer le jeu sur un téléphone virtuel
+        run: bash Android/essayer.sh Pyramidon.apk journal
       - uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: photos-${{ matrix.nom }}
-          path: photos
+          name: journal
+          path: journal
           retention-days: 7

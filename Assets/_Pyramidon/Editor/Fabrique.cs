@@ -47,6 +47,8 @@ namespace Pyramidon.EditorTools
                 scenes = EditorBuildSettings.scenes.Where(s => s.enabled).Select(s => s.path).ToArray(),
                 locationPathName = path,
                 target = target,
+                // sans cette ligne, Unity revient aux images pour PC, que le téléphone doit toutes déballer au démarrage
+                subtarget = target == BuildTarget.WebGL ? (int)WebGLTextureSubtarget.ASTC : 0,
                 options = options
             });
             var s2 = report.summary;
