@@ -1,12 +1,12 @@
 # Fabrique Pyramidon.apk à partir de la version téléphone déposée dans la publication « jeu-web »,
-# le publie, et l'essaie à côté sur un téléphone virtuel.
+# puis le publie. L'essai sur un téléphone virtuel est à part, dans essai-android.yml.
 name: APK Android
 
 on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["Android/**", ".github/workflows/apk.yml"]
+    paths: ["Android/**", "!Android/essayer.sh"]
 
 permissions:
   contents: read
@@ -35,28 +35,6 @@ jobs:
         with:
           name: apk
           path: Pyramidon.apk
-          retention-days: 7
-
-  essayer:
-    needs: fabriquer
-    runs-on: ubuntu-24.04
-    timeout-minutes: 12
-    # l'essai renseigne, il n'empêche pas de publier : le téléphone virtuel n'a pas de carte graphique
-    continue-on-error: true
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          sparse-checkout: Android
-      - uses: actions/download-artifact@v8
-        with:
-          name: apk
-      - name: Jouer sur un téléphone virtuel
-        run: bash Android/essayer.sh Pyramidon.apk photos
-      - uses: actions/upload-artifact@v7
-        if: always()
-        with:
-          name: photos
-          path: photos
           retention-days: 7
 
   publier:
