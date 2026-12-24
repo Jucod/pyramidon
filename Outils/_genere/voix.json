@@ -1000,6 +1000,11 @@
   "qui": "bastet"
  },
  {
+  "cle": "d_village_doigts_3",
+  "texte": "Avance avec le pouce gauche.",
+  "qui": "bastet"
+ },
+ {
   "cle": "d_arthur_epee_1",
   "texte": "Bonjour ! Je suis Arthur.",
   "qui": "arthur"
@@ -1016,12 +1021,17 @@
  },
  {
   "cle": "d_arthur_merci_1",
-  "texte": "Bravo ! Appuie sur A pour frapper.",
+  "texte": "Bravo ! Appuie sur contrôle pour frapper.",
   "qui": "arthur"
  },
  {
   "cle": "d_arthur_merci_2",
   "texte": "Va voir la pyramide et le donjon !",
+  "qui": "arthur"
+ },
+ {
+  "cle": "d_arthur_merci_doigts_1",
+  "texte": "Bravo ! Frappe avec le bouton rouge.",
   "qui": "arthur"
  },
  {
@@ -1095,6 +1105,21 @@
   "qui": "bastet"
  },
  {
+  "cle": "d_etoile_plus_1",
+  "texte": "Encore une étoile ! Bravo !",
+  "qui": "bastet"
+ },
+ {
+  "cle": "d_tenues_1",
+  "texte": "Garde bien tes étoiles !",
+  "qui": "bastet"
+ },
+ {
+  "cle": "d_tenues_2",
+  "texte": "À la boutique, elles donnent des tenues !",
+  "qui": "bastet"
+ },
+ {
   "cle": "d_champion_1",
   "texte": "Tu es trop beau ! Miaou !",
   "qui": "bastet"
@@ -1136,12 +1161,22 @@
  },
  {
   "cle": "d_sauter_1",
-  "texte": "Appuie sur espace pour sauter !",
+  "texte": "Saute avec la flèche du haut !",
+  "qui": "bastet"
+ },
+ {
+  "cle": "d_sauter_doigts_1",
+  "texte": "Saute avec le bouton vert !",
   "qui": "bastet"
  },
  {
   "cle": "d_torche_1",
-  "texte": "Une petite bête ! Appuie sur A !",
+  "texte": "Une petite bête ! Appuie sur contrôle !",
+  "qui": "bastet"
+ },
+ {
+  "cle": "d_torche_doigts_1",
+  "texte": "Une petite bête ! Vite, le bouton rouge !",
   "qui": "bastet"
  },
  {
@@ -1156,17 +1191,32 @@
  },
  {
   "cle": "d_lasso_1",
-  "texte": "Tu vois l'anneau ? Appuie sur Z !",
+  "texte": "Tu vois l'anneau ? Appuie sur zéro !",
+  "qui": "bastet"
+ },
+ {
+  "cle": "d_lasso_doigts_1",
+  "texte": "Tu vois l'anneau ? Appuie sur le lasso !",
   "qui": "bastet"
  },
  {
   "cle": "d_epee_1",
-  "texte": "Un squelette ! Appuie sur A !",
+  "texte": "Un squelette ! Appuie sur contrôle !",
+  "qui": "bastet"
+ },
+ {
+  "cle": "d_epee_doigts_1",
+  "texte": "Un squelette ! Vite, le bouton rouge !",
   "qui": "bastet"
  },
  {
   "cle": "d_arc_1",
-  "texte": "Vise la cible ! Appuie sur E !",
+  "texte": "Vise la cible ! Appuie sur un !",
+  "qui": "bastet"
+ },
+ {
+  "cle": "d_arc_doigts_1",
+  "texte": "Vise la cible ! Appuie sur l'arc !",
   "qui": "bastet"
  },
  {
@@ -1210,6 +1260,11 @@
   "qui": "bastet"
  },
  {
+  "cle": "d_grimper_doigts_1",
+  "texte": "Pousse le pouce vers le haut pour monter !",
+  "qui": "bastet"
+ },
+ {
   "cle": "d_rebond_1",
   "texte": "Saute dessus : ça rebondit !",
   "qui": "bastet"
@@ -1237,6 +1292,16 @@
  {
   "cle": "d_tir_3",
   "texte": "Appuie sur espace pour tirer !",
+  "qui": "bastet"
+ },
+ {
+  "cle": "d_tir_doigts_2",
+  "texte": "Vise avec le pouce gauche.",
+  "qui": "bastet"
+ },
+ {
+  "cle": "d_tir_doigts_3",
+  "texte": "Tire avec le bouton vert !",
   "qui": "bastet"
  },
  {
@@ -1485,6 +1550,21 @@
   "qui": "bastet"
  },
  {
+  "cle": "qui_es_tu",
+  "texte": "Qui es-tu ? Choisis ton héros !",
+  "qui": "bastet"
+ },
+ {
+  "cle": "tenues_bonjour",
+  "texte": "Voici les tenues ! Elles s'achètent avec des étoiles.",
+  "qui": "bastet"
+ },
+ {
+  "cle": "tenues_manque",
+  "texte": "Il te manque des étoiles. Va faire des exercices avec tes amis !",
+  "qui": "bastet"
+ },
+ {
   "cle": "question_recommencer",
   "texte": "Tu veux tout recommencer ?",
   "qui": "bastet"
@@ -1670,6 +1750,96 @@
   "qui": "bastet"
  },
  {
+  "cle": "objet_garcon",
+  "texte": "Un garçon.",
+  "qui": "bastet"
+ },
+ {
+  "cle": "objet_fille",
+  "texte": "Une fille.",
+  "qui": "bastet"
+ },
+ {
+  "cle": "objet_tenue_archer",
+  "texte": "La tenue d'archer.",
+  "qui": "bastet"
+ },
+ {
+  "cle": "etoiles_5",
+  "texte": "Ça coûte 5 étoiles. Donne le bon nombre !",
+  "qui": "bastet"
+ },
+ {
+  "cle": "objet_tenue_mage",
+  "texte": "La robe de mage.",
+  "qui": "bastet"
+ },
+ {
+  "cle": "etoiles_6",
+  "texte": "Ça coûte 6 étoiles. Donne le bon nombre !",
+  "qui": "bastet"
+ },
+ {
+  "cle": "objet_tenue_fee",
+  "texte": "La robe de fée.",
+  "qui": "bastet"
+ },
+ {
+  "cle": "etoiles_7",
+  "texte": "Ça coûte 7 étoiles. Donne le bon nombre !",
+  "qui": "bastet"
+ },
+ {
+  "cle": "objet_tenue_ninja",
+  "texte": "La tenue de ninja.",
+  "qui": "bastet"
+ },
+ {
+  "cle": "etoiles_8",
+  "texte": "Ça coûte 8 étoiles. Donne le bon nombre !",
+  "qui": "bastet"
+ },
+ {
+  "cle": "objet_tenue_viking",
+  "texte": "La tenue de viking.",
+  "qui": "bastet"
+ },
+ {
+  "cle": "etoiles_10",
+  "texte": "Ça coûte 10 étoiles. Donne le bon nombre !",
+  "qui": "bastet"
+ },
+ {
+  "cle": "objet_tenue_chevalier",
+  "texte": "L'armure d'Arthur.",
+  "qui": "bastet"
+ },
+ {
+  "cle": "etoiles_12",
+  "texte": "Ça coûte 12 étoiles. Donne le bon nombre !",
+  "qui": "bastet"
+ },
+ {
+  "cle": "objet_tenue_dragon",
+  "texte": "L'armure du dragon.",
+  "qui": "bastet"
+ },
+ {
+  "cle": "etoiles_15",
+  "texte": "Ça coûte 15 étoiles. Donne le bon nombre !",
+  "qui": "bastet"
+ },
+ {
+  "cle": "objet_tenue_or",
+  "texte": "L'armure en or.",
+  "qui": "bastet"
+ },
+ {
+  "cle": "etoiles_20",
+  "texte": "Ça coûte 20 étoiles. Donne le bon nombre !",
+  "qui": "bastet"
+ },
+ {
   "cle": "gain_casque",
   "texte": "Oh ! Un beau casque de chevalier !",
   "qui": "bastet"
@@ -1696,7 +1866,12 @@
  },
  {
   "cle": "gain_lasso",
-  "texte": "Tu as gagné le lasso ! Appuie sur la touche Z pour le lancer.",
+  "texte": "Tu as gagné le lasso ! Appuie sur la touche zéro pour le lancer.",
+  "qui": "bastet"
+ },
+ {
+  "cle": "gain_lasso_doigts",
+  "texte": "Tu as gagné le lasso ! Appuie dessus pour le lancer.",
   "qui": "bastet"
  },
  {
@@ -1741,12 +1916,22 @@
  },
  {
   "cle": "gain_epee",
-  "texte": "Tu as gagné l'épée ! Appuie sur la touche A pour frapper.",
+  "texte": "Tu as gagné l'épée ! Appuie sur la touche contrôle pour frapper.",
+  "qui": "bastet"
+ },
+ {
+  "cle": "gain_epee_doigts",
+  "texte": "Tu as gagné l'épée ! Appuie sur le bouton rouge pour frapper.",
   "qui": "bastet"
  },
  {
   "cle": "gain_arc",
-  "texte": "Tu as gagné l'arc ! Appuie sur la touche E pour tirer.",
+  "texte": "Tu as gagné l'arc ! Appuie sur la touche un pour tirer.",
+  "qui": "bastet"
+ },
+ {
+  "cle": "gain_arc_doigts",
+  "texte": "Tu as gagné l'arc ! Appuie dessus pour tirer.",
   "qui": "bastet"
  },
  {
@@ -1817,6 +2002,11 @@
  {
   "cle": "d_peche_2",
   "texte": "Quand le bouchon plonge, appuie vite sur espace !",
+  "qui": "bastet"
+ },
+ {
+  "cle": "d_peche_doigts_2",
+  "texte": "Quand le bouchon plonge, vite, le bouton vert !",
   "qui": "bastet"
  },
  {
@@ -1895,6 +2085,11 @@
   "qui": "robin"
  },
  {
+  "cle": "d_bombes_doigts_2",
+  "texte": "Vise avec le pouce, lance avec le bouton vert.",
+  "qui": "robin"
+ },
+ {
   "cle": "d_trebuchet_1",
   "texte": "Voici mon trébuchet ! Il lance des citrouilles.",
   "qui": "olaf"
@@ -1905,6 +2100,11 @@
   "qui": "olaf"
  },
  {
+  "cle": "d_trebuchet_doigts_2",
+  "texte": "Vise avec le pouce, tire avec le bouton vert.",
+  "qui": "olaf"
+ },
+ {
   "cle": "d_siege_vague1_1",
   "texte": "Encore ! Vise plus loin.",
   "qui": "bastet"
@@ -1912,6 +2112,36 @@
  {
   "cle": "d_siege_vague2_1",
   "texte": "Un château en carton !",
+  "qui": "bastet"
+ },
+ {
+  "cle": "records_choix",
+  "texte": "Tu joues pour t'amuser, ou pour battre le record ?",
+  "qui": "bastet"
+ },
+ {
+  "cle": "records_nouveau",
+  "texte": "Nouveau record ! Tu es le meilleur !",
+  "qui": "bastet"
+ },
+ {
+  "cle": "records_bravo",
+  "texte": "Bien joué ! Tu recommences ?",
+  "qui": "bastet"
+ },
+ {
+  "cle": "d_tir_record_1",
+  "texte": "Ne laisse aucun ballon s'envoler !",
+  "qui": "bastet"
+ },
+ {
+  "cle": "d_peche_record_1",
+  "texte": "Attends le grand plouf, puis tire vite !",
+  "qui": "bastet"
+ },
+ {
+  "cle": "d_bombes_record_1",
+  "texte": "Arrête les chariots avant la ligne !",
   "qui": "bastet"
  },
  {

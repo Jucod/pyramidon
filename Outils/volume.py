@@ -6,7 +6,7 @@ import wave
 
 import numpy as np
 
-VOIX = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "Assets", "_Pyramidiot", "Resources", "Voix")
+VOIX = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "Assets", "_Pyramidon", "Resources", "Voix")
 CIBLE, MAXI = .14, .92
 
 change = 0

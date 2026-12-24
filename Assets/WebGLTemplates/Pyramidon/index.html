@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Pyramidon</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#1b1220">
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #1b1220; overscroll-behavior: none; }
+  body { font-family: "Comic Sans MS", "Chalkboard SE", ui-rounded, sans-serif; color: #fff3d6; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; outline: none; touch-action: none; }
+  #accueil, #tourne { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; text-align: center; background: #1b1220; padding: 24px; box-sizing: border-box; }
+  #accueil { transition: opacity .5s; }
+  h1 { margin: 0; font-size: clamp(40px, 11vmin, 92px); color: #ffc93c; }
+  p { margin: 0; font-size: clamp(20px, 5vmin, 34px); }
+  #barre { width: min(70vw, 460px); height: 22px; border-radius: 11px; background: #3a2b3e; overflow: hidden; }
+  #plein { width: 100%; height: 100%; background: #ffc93c; border-radius: 11px; transform-origin: left; transform: scaleX(0); transition: transform .25s; }
+  #jouer { display: none; border: 0; border-radius: 999px; padding: 18px 54px; font: inherit; font-size: clamp(28px, 7vmin, 48px); font-weight: bold; color: #fff; background: #2f9e57; }
+  #tourne { display: none; z-index: 2; }
+  @media (orientation: portrait) and (pointer: coarse) { #tourne { display: flex; } }
+</style>
+</head>
+<body>
+<canvas id="unity-canvas" tabindex="-1"></canvas>
+<div id="accueil">
+  <h1>Pyramidon</h1>
+  <div id="barre"><div id="plein"></div></div>
+  <p id="mot">Le jeu arrive...</p>
+  <button id="jouer">Jouer</button>
+</div>
+<div id="tourne"><h1>Tourne ton téléphone</h1><p>On joue en largeur.</p></div>
+<script>
+  const $ = id => document.getElementById(id);
+  const canvas = $("unity-canvas"), phone = matchMedia("(pointer: coarse)").matches;
+  const config = {
+    dataUrl: "Build/{{{ DATA_FILENAME }}}",
+    frameworkUrl: "Build/{{{ FRAMEWORK_FILENAME }}}",
+    codeUrl: "Build/{{{ CODE_FILENAME }}}",
+    streamingAssetsUrl: "StreamingAssets",
+    companyName: "{{{ COMPANY_NAME }}}",
+    productName: "{{{ PRODUCT_NAME }}}",
+    productVersion: "{{{ PRODUCT_VERSION }}}",
+    // l'image d'un téléphone est inutilement fine : on la limite pour que le jeu reste fluide
+    devicePixelRatio: Math.min(devicePixelRatio || 1, phone ? 1.5 : 1.25),
+    showBanner: (msg, type) => { console[type === "error" ? "error" : "warn"](msg); if (type === "error") $("mot").textContent = "Oups, le jeu n'a pas pu démarrer."; }
+  };
+  const script = document.createElement("script");
+  script.src = "Build/{{{ LOADER_FILENAME }}}";
+  script.onerror = () => $("mot").textContent = "Oups, il manque un fichier du jeu.";
+  script.onload = () => createUnityInstance(canvas, config, p => $("plein").style.transform = "scaleX(" + p + ")").then(jeu => {
+    window.jeu = jeu;
+    $("barre").style.display = $("mot").style.display = "none";
+    $("jouer").style.display = "block";
+    // un vrai appui est nécessaire pour avoir le son et le plein écran
+    $("jouer").onclick = () => {
+      // le plein écran se demande à part : certains téléphones ne répondent jamais, et le jeu doit démarrer quand même
+      if (phone && document.documentElement.requestFullscreen)
+        document.documentElement.requestFullscreen({ navigationUI: "hide" }).then(() => screen.orientation.lock("landscape")).catch(() => {});
+      $("accueil").style.opacity = 0;
+      setTimeout(() => $("accueil").remove(), 500);
+      canvas.focus();
+    };
+  }).catch(e => { console.error(e); $("mot").textContent = "Oups, le jeu n'a pas pu démarrer."; });
+  document.body.appendChild(script);
+  document.addEventListener("contextmenu", e => e.preventDefault());
+</script>
+</body>
+</html>

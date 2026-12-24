@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Banque d'enigmes de CP pour Pyramidiot.
+Banque d'enigmes de CP pour Pyramidon.
 
 La progression suit le programme de cycle 2 (BO du 31 octobre 2024) :
   salle 1 : periode 1   - nombres jusqu'a 10, premieres syllabes
@@ -12,7 +12,7 @@ Le donjon du chevalier refait ce chemin en 4 salles (11 a 14), avec en plus
 l'heure, les formes, les pieces en euros, les rimes, les contraires et l'intrus.
 
 Lancer :  python enigmes.py
-Produit :  Assets/_Pyramidiot/Resources/Enigmes/enigmes.json
+Produit :  Assets/_Pyramidon/Resources/Enigmes/enigmes.json
            Outils/_genere/voix.json   (liste des phrases a dire)
 
 Pour ajouter une enigme : copier une ligne, changer les mots. Le script refuse
@@ -25,7 +25,7 @@ import re
 import sys
 
 ICI = os.path.dirname(os.path.abspath(__file__))
-PROJET = os.path.join(ICI, "..", "Assets", "_Pyramidiot", "Resources")
+PROJET = os.path.join(ICI, "..", "Assets", "_Pyramidon", "Resources")
 random.seed(2026)
 
 exercices = []
@@ -438,21 +438,32 @@ dialogues = {}
 
 
 def scene(cle, *lignes):
+    """Une ligne : (qui, texte), ou (qui, texte, ce que dit la voix)."""
     sortie = []
-    for i, (qui, texte) in enumerate(lignes):
+    pareil = {l["texte"]: l["voix"] for l in dialogues.get(cle.replace("_doigts", ""), [])}
+    for i, (qui, texte, *parle) in enumerate(lignes):
         assert len(texte) <= 52, f"bulle trop longue ({len(texte)}) : {texte}"
-        k = f"d_{cle}_{i + 1}"
-        dire(k, texte, qui)
+        k = pareil.get(texte) or dire(f"d_{cle}_{i + 1}", parle[0] if parle else texte, qui)
         sortie.append({"qui": qui, "texte": texte, "voix": k})
     dialogues[cle] = sortie
+
+
+def doigts(cle, *lignes):
+    """La meme scene quand on joue au doigt, sans clavier."""
+    assert len(lignes) == len(dialogues[cle]), cle
+    scene(cle + "_doigts", *lignes)
 
 
 # ---- le village
 scene("village", ("bastet", "Miaou ! Je suis Bastet."), ("bastet", "Voici notre village."),
       ("bastet", "Avance avec les flèches."), ("bastet", "Va parler à Arthur, le chevalier !"))
+doigts("village", ("bastet", "Miaou ! Je suis Bastet."), ("bastet", "Voici notre village."),
+       ("bastet", "Avance avec le pouce gauche."), ("bastet", "Va parler à Arthur, le chevalier !"))
 scene("arthur_epee", ("arthur", "Bonjour ! Je suis Arthur."), ("arthur", "Un dragon a pris la couronne du roi !"),
       ("arthur", "Trois énigmes, et tu as une épée !"))
-scene("arthur_merci", ("arthur", "Bravo ! Appuie sur A pour frapper."), ("arthur", "Va voir la pyramide et le donjon !"))
+scene("arthur_merci", ("arthur", "Bravo ! Appuie sur Ctrl pour frapper.", "Bravo ! Appuie sur contrôle pour frapper."),
+      ("arthur", "Va voir la pyramide et le donjon !"))
+doigts("arthur_merci", ("arthur", "Bravo ! Frappe avec le bouton rouge."), ("arthur", "Va voir la pyramide et le donjon !"))
 scene("classe_arthur", ("arthur", "On fait un peu de tout ?"), ("arthur", "Trois étoiles, et tu gagnes un cœur !"))
 scene("classe_olaf", ("olaf", "Bienvenue à ma forge !"), ("olaf", "Ici, on compte. Tu es prêt ?"),
       ("olaf", "Trois étoiles, et tu as un cadeau !"))
@@ -463,6 +474,8 @@ scene("classe_robin", ("robin", "Bienvenue dans mon camp !"), ("robin", "Ici, on
 scene("etoile1", ("bastet", "Une étoile ! Encore deux !"))
 scene("etoile2", ("bastet", "Deux étoiles ! Encore une !"))
 scene("etoile3", ("bastet", "Trois étoiles ! Tu es un champion !"))
+scene("etoile_plus", ("bastet", "Encore une étoile ! Bravo !"))
+scene("tenues", ("bastet", "Garde bien tes étoiles !"), ("bastet", "À la boutique, elles donnent des tenues !"))
 scene("champion", ("bastet", "Tu es trop beau ! Miaou !"))
 scene("maison_vide", ("bastet", "Personne ! Cherche dans le donjon."))
 scene("stand_ferme", ("bastet", "Il te faut un arc pour jouer ici."))
@@ -471,12 +484,17 @@ scene("cadeau", ("bastet", "Un cadeau ! Joyeux Noël !"))
 # ---- les petits conseils
 scene("desert", ("bastet", "Cinq dieux vivent dans la pyramide."), ("bastet", "Ils ont des cadeaux pour toi !"))
 scene("chateau", ("bastet", "Voici le donjon du chevalier."), ("bastet", "Des amis nous attendent. On y va !"))
-scene("sauter", ("bastet", "Appuie sur espace pour sauter !"))
-scene("torche", ("bastet", "Une petite bête ! Appuie sur A !"),)
+scene("sauter", ("bastet", "Saute avec la flèche du haut !"))
+doigts("sauter", ("bastet", "Saute avec le bouton vert !"))
+scene("torche", ("bastet", "Une petite bête ! Appuie sur Ctrl !", "Une petite bête ! Appuie sur contrôle !"))
+doigts("torche", ("bastet", "Une petite bête ! Vite, le bouton rouge !"))
 scene("enigme", ("bastet", "Un coffre magique !"), ("bastet", "Réponds et il va s'ouvrir."))
-scene("lasso", ("bastet", "Tu vois l'anneau ? Appuie sur Z !"))
-scene("epee", ("bastet", "Un squelette ! Appuie sur A !"))
-scene("arc", ("bastet", "Vise la cible ! Appuie sur E !"))
+scene("lasso", ("bastet", "Tu vois l'anneau ? Appuie sur 0 !", "Tu vois l'anneau ? Appuie sur zéro !"))
+doigts("lasso", ("bastet", "Tu vois l'anneau ? Appuie sur le lasso !"))
+scene("epee", ("bastet", "Un squelette ! Appuie sur Ctrl !", "Un squelette ! Appuie sur contrôle !"))
+doigts("epee", ("bastet", "Un squelette ! Vite, le bouton rouge !"))
+scene("arc", ("bastet", "Vise la cible ! Appuie sur 1 !", "Vise la cible ! Appuie sur un !"))
+doigts("arc", ("bastet", "Vise la cible ! Appuie sur l'arc !"))
 scene("ailes", ("bastet", "Saute deux fois : tu voles !"))
 scene("bottes", ("bastet", "Saute deux fois : hop, hop !"))
 scene("coeurs", ("bastet", "Ce n'est rien. On recommence !"))
@@ -487,11 +505,13 @@ scene("tresor", ("bastet", "Le grand trésor ! Miaou !"))
 # ---- les aventures
 scene("aventure", ("bastet", "Pas d'énigme ici : on s'amuse !"))
 scene("grimper", ("bastet", "Monte avec la flèche du haut !"))
+doigts("grimper", ("bastet", "Pousse le pouce vers le haut pour monter !"))
 scene("rebond", ("bastet", "Saute dessus : ça rebondit !"))
 scene("boule", ("bastet", "Cours ! Cours !"))
 scene("boule_oups", ("bastet", "Oups ! On recommence."))
 scene("tir", ("bastet", "Le tir à l'arc !"), ("bastet", "Vise avec les flèches haut et bas."),
       ("bastet", "Appuie sur espace pour tirer !"))
+doigts("tir", ("bastet", "Le tir à l'arc !"), ("bastet", "Vise avec le pouce gauche."), ("bastet", "Tire avec le bouton vert !"))
 scene("tir_vague1", ("bastet", "Des ballons ! Vise bien !"))
 scene("tir_vague2", ("bastet", "Attention, elles bougent !"))
 scene("tir_fini", ("bastet", "Bravo ! Quel bel archer !"))
@@ -528,6 +548,9 @@ scene("don14", ("dragon", "Merci ! Je me suis bien amusé !"), ("dragon", "Tiens
 scene("fin_chateau", ("bastet", "Le dragon est ton ami ! Miaou !"), ("bastet", "Tu es le roi du donjon !"))
 
 # ---- la boutique
+dire("qui_es_tu", "Qui es-tu ? Choisis ton héros !")
+dire("tenues_bonjour", "Voici les tenues ! Elles s'achètent avec des étoiles.")
+dire("tenues_manque", "Il te manque des étoiles. Va faire des exercices avec tes amis !")
 dire("question_recommencer", "Tu veux tout recommencer ?")
 dire("boutique_bonjour", "Bienvenue à la boutique ! Choisis ce qui te plaît.")
 dire("armoire_bonjour", "Voici ton armoire. Choisis tes habits !")
@@ -543,10 +566,14 @@ for objet, nom, prix in (
         ("etoiles", "Les pas d'étoiles", 40), ("chapeau", "Le chapeau d'explorateur", 0), ("cape", "La cape dorée", 0),
         ("nemes", "La couronne de pharaon", 0), ("casque", "Le casque de chevalier", 0), ("cape_rouge", "La cape rouge", 0),
         ("couronne_roi", "La couronne du roi", 0), ("viking", "Le casque viking", 0), ("magicien", "Le chapeau magique", 0),
-        ("plume", "Le chapeau à plume", 0)):
+        ("plume", "Le chapeau à plume", 0), ("garcon", "Un garçon", 0), ("fille", "Une fille", 0)):
     dire("objet_" + objet, nom + ".")
     if prix:
         dire(f"prix_{prix}", f"Ça coûte {prix} euros. Donne la bonne somme !")
+for objet, nom, prix in (("archer", "La tenue d'archer", 5), ("mage", "La robe de mage", 6), ("fee", "La robe de fée", 7), ("ninja", "La tenue de ninja", 8),
+                         ("viking", "La tenue de viking", 10), ("chevalier", "L'armure d'Arthur", 12), ("dragon", "L'armure du dragon", 15), ("or", "L'armure en or", 20)):
+    dire("objet_tenue_" + objet, nom + ".")
+    dire(f"etoiles_{prix}", f"Ça coûte {prix} étoiles. Donne le bon nombre !")
 
 for cle, texte in {
     "casque": "Oh ! Un beau casque de chevalier !",
@@ -554,7 +581,8 @@ for cle, texte in {
     "bottes": "Tu as gagné les bottes magiques ! Saute deux fois.",
     "cape_rouge": "Waouh ! Une cape rouge !",
     "couronne_roi": "Tu as gagné la couronne du roi !",
-    "lasso": "Tu as gagné le lasso ! Appuie sur la touche Z pour le lancer.",
+    "lasso": "Tu as gagné le lasso ! Appuie sur la touche zéro pour le lancer.",
+    "lasso_doigts": "Tu as gagné le lasso ! Appuie dessus pour le lancer.",
     "epee2": "Waouh ! L'épée de feu ! Elle tape plus fort.",
     "epee3": "Incroyable ! L'épée d'or ! C'est la plus forte.",
     "arc2": "Waouh ! Des flèches de feu !",
@@ -563,8 +591,10 @@ for cle, texte in {
     "viking": "Bravo, champion des maths ! Voici le casque viking !",
     "magicien": "Bravo, champion de lecture ! Voici le chapeau magique !",
     "plume": "Bravo, champion de logique ! Voici le chapeau à plume !",
-    "epee": "Tu as gagné l'épée ! Appuie sur la touche A pour frapper.",
-    "arc": "Tu as gagné l'arc ! Appuie sur la touche E pour tirer.",
+    "epee": "Tu as gagné l'épée ! Appuie sur la touche contrôle pour frapper.",
+    "epee_doigts": "Tu as gagné l'épée ! Appuie sur le bouton rouge pour frapper.",
+    "arc": "Tu as gagné l'arc ! Appuie sur la touche un pour tirer.",
+    "arc_doigts": "Tu as gagné l'arc ! Appuie dessus pour tirer.",
     "ailes": "Tu as gagné les ailes d'Horus ! Saute deux fois pour voler.",
     "chapeau": "Oh ! Un beau chapeau d'explorateur !",
     "cape": "Waouh ! Une cape dorée !",
@@ -579,6 +609,7 @@ scene("momie", ("momie", "Ouah ! J'ai bien dormi !"), ("momie", "Merci ! Voici m
 scene("passage", ("bastet", "Un passage secret ! Entre vite !"))
 scene("puzzle", ("bastet", "Une image va se casser en morceaux !"), ("bastet", "Choisis deux morceaux : ils changent de place."))
 scene("peche", ("bastet", "Miam, des poissons !"), ("bastet", "Quand le bouchon plonge, appuie vite sur espace !"))
+doigts("peche", ("bastet", "Miam, des poissons !"), ("bastet", "Quand le bouchon plonge, vite, le bouton vert !"))
 scene("peche_rate", ("bastet", "Il est parti ! Essaie encore."))
 for cle, texte in (("sardine", "Une sardine !"), ("carpe", "Une belle carpe !"), ("lune", "Un poisson-lune !"), ("chat", "Un poisson-chat !"),
                    ("etoile", "Une étoile de mer !"), ("botte", "Oh ! Une vieille botte !"), ("canard", "Un canard de bain !"), ("or", "Un poisson d'or !")):
@@ -588,9 +619,18 @@ scene("laby_aide", ("bastet", "Suis la luciole !"))
 scene("laby_toutes", ("bastet", "Toutes les torches brillent !"))
 scene("camp", ("bastet", "Voici le camp des chevaliers !"))
 scene("bombes", ("robin", "Fais tomber mes cartons !"), ("robin", "Vise avec les flèches, puis lance avec espace."))
+doigts("bombes", ("robin", "Fais tomber mes cartons !"), ("robin", "Vise avec le pouce, lance avec le bouton vert."))
 scene("trebuchet", ("olaf", "Voici mon trébuchet ! Il lance des citrouilles."), ("olaf", "Vise avec les flèches, puis tire avec espace."))
+doigts("trebuchet", ("olaf", "Voici mon trébuchet ! Il lance des citrouilles."), ("olaf", "Vise avec le pouce, tire avec le bouton vert."))
 scene("siege_vague1", ("bastet", "Encore ! Vise plus loin."))
 scene("siege_vague2", ("bastet", "Un château en carton !"))
+# ---- le mode record
+dire("records_choix", "Tu joues pour t'amuser, ou pour battre le record ?")
+dire("records_nouveau", "Nouveau record ! Tu es le meilleur !")
+dire("records_bravo", "Bien joué ! Tu recommences ?")
+scene("tir_record", ("bastet", "Ne laisse aucun ballon s'envoler !"))
+scene("peche_record", ("bastet", "Attends le grand plouf, puis tire vite !"))
+scene("bombes_record", ("bastet", "Arrête les chariots avant la ligne !"))
 dire("jeu_ranger", "Range les scarabées, du plus petit au plus grand !")
 dire("jeu_regarde", "Regarde bien l'image !")
 dire("jeu_puzzle", "Refais l'image !")

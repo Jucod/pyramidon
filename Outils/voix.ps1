@@ -1,10 +1,10 @@
 # Fabrique les voix du jeu avec les voix francaises de Windows (Julie et Paul).
 # Tout se passe sur ce PC, sans internet.
 # Lancer :  powershell -ExecutionPolicy Bypass -File voix.ps1
-param([switch]$Tout)
+param([switch]$Tout, [string[]]$Refaire = @())      # -Refaire d_arc_1,gain_arc : seulement ces phrases
 
 $ici = Split-Path -Parent $MyInvocation.MyCommand.Path
-$sortie = Join-Path $ici "..\Assets\_Pyramidiot\Resources\Voix"
+$sortie = Join-Path $ici "..\Assets\_Pyramidon\Resources\Voix"
 New-Item -ItemType Directory -Force $sortie | Out-Null
 
 Add-Type -AssemblyName System.Runtime.WindowsRuntime
@@ -43,7 +43,7 @@ $lignes = Get-Content (Join-Path $ici "_genere\voix.json") -Raw -Encoding UTF8 |
 $fait = 0
 foreach ($l in $lignes) {
     $fichier = Join-Path $sortie "$($l.cle).wav"
-    if (-not $Tout -and (Test-Path $fichier)) { continue }
+    if (-not $Tout -and $Refaire -notcontains $l.cle -and (Test-Path $fichier)) { continue }
     $r = $roles[$l.qui]
     $synth.Voice = $voixDispo | Where-Object { $_.DisplayName -eq $r[0] } | Select-Object -First 1
     $texte = [System.Security.SecurityElement]::Escape($l.texte)

@@ -15,7 +15,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 ICI = os.path.dirname(os.path.abspath(__file__))
-RACINE = os.path.join(ICI, "..", "Assets", "_Pyramidiot")
+RACINE = os.path.join(ICI, "..", "Assets", "_Pyramidon")
 DESSINS = os.path.join(RACINE, "Resources", "Dessins")
 TEXTURES = os.path.join(RACINE, "Art", "Textures")
 UI = os.path.join(RACINE, "Resources", "UI")

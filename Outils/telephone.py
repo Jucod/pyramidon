@@ -19,9 +19,14 @@ PORT = 8080
 
 class Page(http.server.SimpleHTTPRequestHandler):
     extensions_map = {**http.server.SimpleHTTPRequestHandler.extensions_map,
-                      ".js": "text/javascript", ".wasm": "application/wasm", ".unityweb": "application/octet-stream"}
+                      ".js": "text/javascript", ".wasm": "application/wasm", ".data": "application/octet-stream"}
+
+    def guess_type(self, path):
+        return super().guess_type(path[:-3] if str(path).endswith(".gz") else path)      # le vrai type du fichier rangé dedans
 
     def end_headers(self):
+        if self.path.split("?")[0].endswith(".gz"):
+            self.send_header("Content-Encoding", "gzip")   # le téléphone le déplie tout seul en le recevant
         self.send_header("Cache-Control", "no-cache")      # après une nouvelle fabrication, le téléphone prend la bonne version
         super().end_headers()
 
@@ -38,7 +43,7 @@ def adresse():
 
 if __name__ == "__main__":
     if not os.path.exists(os.path.join(DOSSIER, "index.html")):
-        sys.exit("Il n'y a pas encore de version navigateur. Dans Unity : menu Pyramidiot > 5.")
+        sys.exit("Il n'y a pas encore de version navigateur. Dans Unity : menu Pyramidon > 5.")
     print(f"\n  Sur le téléphone, ouvrir :  http://{adresse()}:{PORT}\n\n  Ctrl+C pour arrêter.")
     print("  Si Windows demande l'autorisation, accepter pour les réseaux privés seulement.")
     try:

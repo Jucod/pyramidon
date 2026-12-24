@@ -1,0 +1,4 @@
+<linker>
+  <!-- La partie enregistrée et les énigmes sont relues par leur nom : on garde tout le code du jeu. -->
+  <assembly fullname="Assembly-CSharp" preserve="all"/>
+</linker>

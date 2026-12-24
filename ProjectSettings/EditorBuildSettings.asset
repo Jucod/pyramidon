@@ -6,7 +6,7 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/_Pyramidiot/Scenes/Pyramidiot.unity
+    path: Assets/_Pyramidon/Scenes/Pyramidon.unity
     guid: 1d85887eab6e2c7438de6e64959b5a21
   m_configObjects:
     com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}

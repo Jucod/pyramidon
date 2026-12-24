@@ -9,7 +9,7 @@ import wave
 import numpy as np
 
 ICI = os.path.dirname(os.path.abspath(__file__))
-SORTIE = os.path.join(ICI, "..", "Assets", "_Pyramidiot", "Resources", "Sons")
+SORTIE = os.path.join(ICI, "..", "Assets", "_Pyramidon", "Resources", "Sons")
 os.makedirs(SORTIE, exist_ok=True)
 SR = 44100
 rng = np.random.default_rng(7)
